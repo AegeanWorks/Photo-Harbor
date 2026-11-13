@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `83`
-- **Total Classes**: `175`
+- **Total Python Modules**: `85`
+- **Total Classes**: `186`
 - **Total Top-Level Functions**: `126`
-- **Total Class Methods**: `724`
-- **Total Source Lines**: `11808`
+- **Total Class Methods**: `799`
+- **Total Source Lines**: `12299`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`83` module(s))
+- **Indexed**: python (`85` module(s))
 - **Not indexed by this map**: java (`4` file(s)), javascript (`3` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -1392,24 +1392,94 @@
 
 ---
 
+### [`tests/test_messages.py`](tests/test_messages.py)
+> *Unit tests for photo_harbor.messages: request/reply/range parsing.*
+
+**Size**: `180` lines (`6355` bytes)
+
+**Classes:**
+- `class RequestTest`
+  - Method `.test_method_path_required()`
+  - Method `.test_default_query()`
+  - Method `.test_default_headers()`
+  - Method `.test_default_cookies()`
+  - Method `.test_profile_defaults_to_main()`
+  - Method `.test_profile_from_identity()`
+  - Method `.test_owner_flag()`
+  - Method `.test_header_lookup_case_insensitive()`
+  - Method `.test_arg_lookup()`
+  - Method `.test_json_empty_body()`
+  - Method `.test_json_simple_object()`
+  - Method `.test_json_oversized_body_raises()`
+  - Method `.test_json_invalid_utf8_raises()`
+  - Method `.test_json_not_object_raises()`
+- `class ReplyTest`
+  - Method `.test_simple_reply()`
+  - Method `.test_no_store_headers()`
+- `class JsonReplyTest`
+  - Method `.test_creates_valid_json()`
+  - Method `.test_escapes_unicode()`
+  - Method `.test_custom_status()`
+  - Method `.test_extra_headers()`
+- `class ErrorReplyTest`
+  - Method `.test_creates_error_json()`
+- `class ParseRangeTest`
+  - Method `.test_none_value()`
+  - Method `.test_empty_value()`
+  - Method `.test_not_bytes_prefix()`
+  - Method `.test_multiple_ranges()`
+  - Method `.test_closed_range()`
+  - Method `.test_suffix_range()`
+  - Method `.test_prefix_range()`
+  - Method `.test_unsatisfiable_range()`
+  - Method `.test_invalid_range_format()`
+  - Method `.test_first_exceeds_last()`
+  - Method `.test_negative_first()`
+  - Method `.test_zero_size()`
+
+---
+
 ### [`tests/test_naming.py`](tests/test_naming.py)
-**Size**: `47` lines (`1759` bytes)
+> *Unit tests for photo_harbor.naming: pure name/date/path logic.*
+
+**Size**: `158` lines (`6276` bytes)
 
 **Classes:**
 - `class SafeNameTest`
-  - Method `.test_keeps_an_ordinary_name_and_lowercases_the_extension()`
-  - Method `.test_strips_directories_from_either_separator()`
-  - Method `.test_replaces_characters_windows_forbids()`
-  - Method `.test_prefixes_reserved_device_names()`
-  - Method `.test_reserved_name_with_trailing_space_is_neutered()`
-  - Method `.test_falls_back_when_nothing_is_left()`
+  - Method `.test_plain_name_passes()`
+  - Method `.test_backslash_converted()`
+  - Method `.test_forbidden_chars_replaced()`
+  - Method `.test_reserved_names_prefixed()`
+  - Method `.test_empty_becomes_photo()`
+  - Method `.test_leading_dots_stripped()`
+  - Method `.test_long_stem_truncated()`
+  - Method `.test_extension_lowercased()`
+  - Method `.test_no_extension_keeps_name()`
+  - Method `.test_control_chars_replaced()`
 - `class ParseTakenTest`
-  - Method `.test_reads_shortcuts_iso_with_zulu()`
-  - Method `.test_lowercase_zulu_parses_as_utc()`
-  - Method `.test_unreadable_text_is_unknown()`
-  - Method `.test_month_folder_is_zero_padded()`
+  - Method `.test_none_passes()`
+  - Method `.test_iso_format()`
+  - Method `.test_z_suffix_converted()`
+  - Method `.test_lowercase_z()`
+  - Method `.test_offset_format()`
+  - Method `.test_whitespace_stripped()`
+  - Method `.test_invalid_returns_none()`
+- `class MonthFolderTest`
+  - Method `.test_standard_date()`
+  - Method `.test_year_boundary()`
+  - Method `.test_leap_year()`
+- `class FolderNameTest`
+  - Method `.test_plain_name_passes()`
+  - Method `.test_unicode_preserved()`
+  - Method `.test_forbidden_chars_replaced()`
+  - Method `.test_whitespace_collapsed()`
+  - Method `.test_reserved_names_appended()`
+  - Method `.test_long_name_truncated()`
+  - Method `.test_empty_becomes_person()`
 - `class MediaTypeTest`
-  - Method `.test_knows_iphone_formats()`
+  - Method `.test_extra_types()`
+  - Method `.test_standard_types()`
+  - Method `.test_unknown_fallback()`
 
 ---
 
@@ -1585,6 +1655,42 @@
   - Method `.test_finds_media_only_and_skips_hidden_folders()`
   - Method `.test_imports_into_a_profile_once_and_leaves_the_source_alone()`
   - Method `.test_refuses_a_folder_inside_the_library()`
+
+---
+
+### [`tests/test_records.py`](tests/test_records.py)
+> *Unit tests for photo_harbor.records: immutable value objects.*
+
+**Size**: `200` lines (`6457` bytes)
+
+**Classes:**
+- `class PhotoRecordTest`
+  - Method `.test_sort_time_uses_taken_at()`
+  - Method `.test_sort_time_falls_back_to_received_at()`
+  - Method `.test_is_video_true()`
+  - Method `.test_is_video_false()`
+  - Method `.test_frozen()`
+- `class PhotoFilterTest`
+  - Method `.test_defaults()`
+  - Method `.test_all_fields_can_be_set()`
+- `class IdentityTest`
+  - Method `.test_owner_flag()`
+  - Method `.test_profile()`
+  - Method `.test_frozen()`
+- `class DataclassFrozenTest` - *Verify all dataclasses are frozen (immutable).*
+  - Method `.test_upload_claim_frozen()`
+  - Method `.test_ingest_result_frozen()`
+  - Method `.test_library_stats_frozen()`
+  - Method `.test_metadata_coverage_frozen()`
+  - Method `.test_outline_frozen()`
+  - Method `.test_album_frozen()`
+  - Method `.test_tag_frozen()`
+  - Method `.test_person_storage_frozen()`
+  - Method `.test_storage_file_frozen()`
+  - Method `.test_format_storage_frozen()`
+  - Method `.test_storage_report_frozen()`
+  - Method `.test_trash_item_frozen()`
+  - Method `.test_profile_frozen()`
 
 ---
 
