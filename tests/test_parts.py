@@ -911,8 +911,8 @@ class ReadmeApiTest(unittest.TestCase):
     def test_every_registered_route_is_in_the_http_api_table(self):
         root = Path(__file__).resolve().parents[1]
         source = (root / "photo_harbor" / "app.py").read_text(encoding="utf-8")
-        readme = (root / "README.md").read_text(encoding="utf-8")
-        table = readme.split("### HTTP API", 1)[1].split("\n## ", 1)[0]
+        api_docs = (root / "docs" / "API.md").read_text(encoding="utf-8")
+        table = api_docs.split("## Endpoints", 1)[1].split("\n## ", 1)[0]
         documented = set()
         for cell in table.split("|")[1:]:
             for line in cell.splitlines():
@@ -930,8 +930,8 @@ class ReadmeApiTest(unittest.TestCase):
     def test_every_photo_filter_is_in_the_photos_row(self):
         root = Path(__file__).resolve().parents[1]
         source = (root / "photo_harbor" / "library_api.py").read_text(encoding="utf-8")
-        readme = (root / "README.md").read_text(encoding="utf-8")
-        table = readme.split("### HTTP API", 1)[1].split("\n## ", 1)[0]
+        api_docs = (root / "docs" / "API.md").read_text(encoding="utf-8")
+        table = api_docs.split("## Endpoints", 1)[1].split("\n## ", 1)[0]
         row = next(line for line in table.splitlines() if "/api/photos?" in line)
         narrowing = source.split("def _narrowing", 1)[1].split("def _", 1)[0]
         for name in sorted(set(re.findall(r'request\.arg\("([^"]+)"', narrowing))):

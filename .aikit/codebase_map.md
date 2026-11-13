@@ -1414,7 +1414,7 @@
 ---
 
 ### [`tests/test_parts.py`](tests/test_parts.py)
-**Size**: `1013` lines (`48399` bytes)
+**Size**: `1013` lines (`48419` bytes)
 
 **Classes:**
 - `class RangeTest`
