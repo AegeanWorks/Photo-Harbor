@@ -1,7 +1,7 @@
 # Codebase Map & Symbol Catalog 🗺️
 
 > **AUTO-GENERATED & VERIFIED BY `scripts/update_knowledge_base.py`**
-> This document provides an automated, up-to-date registry of all modules, classes, and exported functions across this repository.
+> This document catalogues Python modules, classes, and exported functions. See Map Coverage for any stack it does not index.
 
 ---
 
@@ -11,6 +11,12 @@
 - **Total Top-Level Functions**: `126`
 - **Total Class Methods**: `724`
 - **Total Source Lines**: `11808`
+
+## 🧭 Map Coverage
+- **Indexed**: python (`83` module(s))
+- **Not indexed by this map**: java (`4` file(s)), javascript (`3` file(s))
+
+> Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
 
 ---
 
