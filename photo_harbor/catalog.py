@@ -1,6 +1,7 @@
 """The index of stored originals: one row per distinct file, keyed by SHA-256."""
 
 import sqlite3
+import threading
 from typing import Optional
 
 from .database import Database, MAX_ROW_ID
@@ -287,12 +288,25 @@ class Catalog:
                 (sha256, dhash))
             self._db.conn.execute("DELETE FROM photo_groups WHERE sha256 = ?", (sha256,))
 
-    def rebuild_groups(self, radius: int = 8) -> int:
-        """Recompute cached radius groups from every valid hash; returns hash groups."""
+    def rebuild_groups(self, radius: int = 8, cancel_event: Optional["threading.Event"] = None) -> int:
+        """Recompute cached radius groups from every valid hash; returns hash groups.
+        
+        If cancel_event is set, the operation will be aborted early.
+        """
         with self._db.lock:
             rows = self._db.conn.execute(
                 "SELECT DISTINCT dhash FROM photo_hashes WHERE dhash <> 'skip'").fetchall()
+        
+        # Check for cancellation before expensive operation
+        if cancel_event and cancel_event.is_set():
+            return 0
+        
         components = hash_components((row[0] for row in rows), radius=radius)
+        
+        # Check for cancellation after expensive operation
+        if cancel_event and cancel_event.is_set():
+            return 0
+        
         with self._db.lock:
             self._db.conn.execute("SAVEPOINT rebuild_groups")
             try:

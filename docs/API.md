@@ -41,7 +41,7 @@ The default library is `%USERPROFILE%\Pictures\Harbor`. Errors print `Error:`, `
 | `POST /api/archive` | `{sha256 \| sha256s, archived: true\|false}` hides or restores your copies; at most 500 hashes per call |
 | `GET /api/tags`, `POST /api/tags` | your tags with counts, or `?sha256=` with membership; create `{name}`, optionally with `{sha256 \| sha256s}` |
 | `POST /api/tags/<id>`, `POST /api/photo-tags` | rename `{name}` or delete `{delete: true}` a tag; `{tag, sha256 \| sha256s, member}` marks or unmarks a tag |
-| `GET /api/similar`, `POST /api/similar/scan`, `POST /api/similar/build` | cached perceptual-hash groups within 8 bits and index status; `{limit}` hashes up to 200; build recomputes the cache |
+| `GET /api/similar`, `POST /api/similar/scan`, `POST /api/similar/build`, `POST /api/similar/cancel` | cached perceptual-hash groups within 8 bits and index status; `{limit}` hashes up to 200; build recomputes the cache; cancel stops the current rebuild |
 | `POST /api/sidecar` | `{sha256 \| sha256s, format: json\|xmp}` returns a ZIP of JSON/XMP sidecars |
 | `GET /api/folders` | read-only person/year/month folder tree with counts and real paths, limited to the viewer |
 | `GET /api/trash`, `POST /api/trash` | list your trash; `{sha256s}` moves your copies there |

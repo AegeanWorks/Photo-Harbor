@@ -84,6 +84,22 @@ class SimilarCatalogTest(unittest.TestCase):
         self.assertEqual(status["total"], 0)
         self.assertEqual(self.lib.catalog.similar_groups(profile="ayse", viewer="ayse"), [])
 
+    def test_rebuild_groups_can_be_cancelled(self):
+        import threading
+        # setUp already set hashes for one, two, three (four is skip)
+        # one and two have similar hashes, three is different -> 2 groups
+        
+        # Test cancellation before the operation
+        cancel_event = threading.Event()
+        cancel_event.set()
+        result = self.lib.catalog.rebuild_groups(radius=8, cancel_event=cancel_event)
+        self.assertEqual(result, 0)
+        
+        # Test normal operation when not cancelled
+        cancel_event.clear()
+        result = self.lib.catalog.rebuild_groups(radius=8, cancel_event=cancel_event)
+        self.assertEqual(result, 2)  # one+two form one group, three forms another
+
 
 class SimilarApiTest(unittest.TestCase):
     def setUp(self):
@@ -125,11 +141,39 @@ class SimilarApiTest(unittest.TestCase):
             def error(self):
                 return None
 
+            def cancel(self):
+                return False
+
         builder = _Builder()
         api = SimilarApi(self.lib.catalog, self.lib.store,
                          dhash=lambda path: None, builder=builder)
         result = json.loads(api.build(self._request("POST", "/api/similar/build")).body)
         self.assertEqual((result["started"], builder.started), (True, 1))
+
+    def test_cancel_endpoint_signals_the_background_worker(self):
+        class _Builder:
+            def __init__(self):
+                self.cancelled = False
+
+            def start(self):
+                return False
+
+            def running(self):
+                return True
+
+            def error(self):
+                return None
+
+            def cancel(self):
+                self.cancelled = True
+                return True
+
+        builder = _Builder()
+        api = SimilarApi(self.lib.catalog, self.lib.store,
+                         dhash=lambda path: None, builder=builder)
+        result = json.loads(api.cancel(self._request("POST", "/api/similar/cancel")).body)
+        self.assertEqual(result["cancelled"], True)
+        self.assertTrue(builder.cancelled)
 
     def test_unreadable_files_are_skipped_once(self):
         api = SimilarApi(self.lib.catalog, self.lib.store, dhash=lambda path: None)

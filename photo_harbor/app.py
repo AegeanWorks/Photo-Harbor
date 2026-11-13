@@ -234,6 +234,7 @@ class HarborApp:
         add("GET", "/api/similar", similar.listing)
         add("POST", "/api/similar/scan", similar.scan)
         add("POST", "/api/similar/build", similar.build)
+        add("POST", "/api/similar/cancel", similar.cancel)
         add("POST", "/api/sidecar", sidecar.export)
         add("GET", "/api/folders", folders.listing)
         add("GET", "/api/activity", activity.listing)

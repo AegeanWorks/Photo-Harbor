@@ -69,3 +69,8 @@ class SimilarApi:
                 indexed += 1
         return json_reply({"processed": len(hashes), "indexed": indexed,
                            "skipped": skipped, "status": self._status(request)})
+
+    def cancel(self, request: Request) -> Reply:
+        """Signal the current rebuild to stop."""
+        cancelled = self._builder.cancel()
+        return json_reply({"cancelled": cancelled, "building": self._builder.running()})
