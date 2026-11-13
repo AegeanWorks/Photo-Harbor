@@ -125,12 +125,14 @@ photo-harbor/
     ├── test_folders.py
     ├── test_hashes.py        <- select matching across filters
     ├── test_lenses.py        <- lens filtering
+    ├── test_messages.py
     ├── test_naming.py
     ├── test_parts.py
     ├── test_places.py       <- GPS extraction and filtering
     ├── test_profiles.py
     ├── test_runner.py
     ├── test_scale.py
+    ├── test_records.py
     ├── test_search.py       <- multi-word search
     ├── test_sidecar.py      <- JSON/XMP sidecar ZIPs
     ├── test_similar.py      <- perceptual hashes and grouping
