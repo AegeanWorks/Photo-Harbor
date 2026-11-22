@@ -38,6 +38,7 @@ For detailed usage, see [How It Works](docs/HOW_IT_WORKS.md), [Performance](docs
 ```text
 photo-harbor/
 ├── .aikit/                   <- project memory: record, ledger, decisions, state machines
+├── .gitattributes            <- LF line endings and ledger merge rules
 ├── .gitignore
 ├── Harbor.pyw                <- double-click: the Harbor window (Start/Stop server)
 ├── LICENSE                   <- Aegean License 1.1 (AL-1.1): free personal use
