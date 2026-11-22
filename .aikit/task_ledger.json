@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "rebuild-generation-guard",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795383692.239696,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795390892.239696,
@@ -15,26 +15,12 @@
         "name": "photo-harbor",
         "path": "projects/photo-harbor"
       }
-    ]
+    ],
+    "completed_at": 1795383746.869096,
+    "completed_head": "ee6020d9e7f877c2834f63fc1724ca7ff86c2d3a",
+    "completed_tree": "6979e6d9d67371a9927f117424bbf194058d94bb"
   },
   "checkpoints": [
-    {
-      "task_id": "atomic-temp-unique",
-      "phase": "phase 1",
-      "phase_num": 1,
-      "description": "[1/2] Plan: give each write_atomic call its own temp file so two writers on one path cannot steal each other's bytes",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794164170.3857198,
-      "timestamp_str": "2026-11-08 21:56:10",
-      "agent": "commandcode:vscode",
-      "impact_assessment": {
-        "why": "The temp name used only the pid, so concurrent writes to one path shared a temp file; the first replace took the other's bytes and the loser raised FileNotFoundError.",
-        "benefits": "Every atomic write owns its temp file; concurrent writes both land; no stray temps.",
-        "risks": "contract: none, temp names only; dependency: none; concurrency: exactly the case being fixed; state: none.",
-        "mitigation": "probe that reproduced the error before the fix, a deterministic test on temp names, ADR-078, gates."
-      }
-    },
     {
       "task_id": "atomic-temp-unique",
       "phase": "phase 4",
@@ -371,6 +357,23 @@
           "path": "projects/photo-harbor"
         }
       ]
+    },
+    {
+      "task_id": "rebuild-generation-guard",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'rebuild-generation-guard' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795383746.938491,
+      "timestamp_str": "2026-11-23 00:42:26",
+      "agent": "opencode:hy4-flash-free",
+      "head": "ee6020d9e7f877c2834f63fc1724ca7ff86c2d3a",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
