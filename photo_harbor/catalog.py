@@ -296,6 +296,10 @@ class Catalog:
         with self._db.lock:
             rows = self._db.conn.execute(
                 "SELECT DISTINCT dhash FROM photo_hashes WHERE dhash <> 'skip'").fetchall()
+        # A generation signature of the set we are about to group. The compute below runs
+        # outside the lock, so a concurrent scan may add a hash; the write phase compares
+        # the signature again and refuses to commit a cache computed from a stale set.
+        generation = tuple(sorted(row[0] for row in rows))
         
         # Check for cancellation before expensive operation
         if cancel_event and cancel_event.is_set():
@@ -312,6 +316,12 @@ class Catalog:
             # Recheck under the write lock: a cancel fired between the previous
             # check and here must not commit a stale group cache.
             if cancel_event and cancel_event.is_set():
+                return 0
+            current = self._db.conn.execute(
+                "SELECT DISTINCT dhash FROM photo_hashes WHERE dhash <> 'skip'").fetchall()
+            if tuple(sorted(row[0] for row in current)) != generation:
+                # A scan changed the hash set mid-compute. Leave the previous cache intact;
+                # the next scheduled rebuild will include the new photo.
                 return 0
             self._db.conn.execute("SAVEPOINT rebuild_groups")
             try:

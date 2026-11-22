@@ -9,8 +9,8 @@
 - **Total Python Modules**: `86`
 - **Total Classes**: `188`
 - **Total Top-Level Functions**: `129`
-- **Total Class Methods**: `815`
-- **Total Source Lines**: `12632`
+- **Total Class Methods**: `816`
+- **Total Source Lines**: `12667`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`86` module(s))
@@ -313,7 +313,7 @@
 ### [`photo_harbor/catalog.py`](photo_harbor/catalog.py)
 > *The index of stored originals: one row per distinct file, keyed by SHA-256.*
 
-**Size**: `484` lines
+**Size**: `494` lines
 
 **Classes:**
 - `class Catalog`
@@ -1786,7 +1786,7 @@
 ---
 
 ### [`tests/test_similar.py`](tests/test_similar.py)
-**Size**: `310` lines
+**Size**: `335` lines
 
 **Classes:**
 - `class HashTest`
@@ -1800,6 +1800,7 @@
   - Method `.test_another_person_sees_only_their_copies()`
   - Method `.test_rebuild_groups_honours_a_pre_set_cancel()`
   - Method `.test_hash_components_stops_mid_scan_when_cancelled()`
+  - Method `.test_concurrent_scan_changes_the_hash_set_and_the_write_is_skipped()`
   - Method `.test_cancel_fired_at_the_write_lock_does_not_commit_stale_groups()`
 - `class SimilarApiTest`
   - Method `.setUp()`

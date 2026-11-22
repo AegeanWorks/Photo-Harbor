@@ -1277,3 +1277,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: UI coverage was static string assertions; the dead /api/similar/cancel endpoint passed 415 tests because no test tied API calls to controls
 - **Decision**: Add tests/test_ui_contract.py: parse app.js and index.html with the standard library, require every user-triggered POST endpoint to be reachable from a listener or startup, require wired handlers to reference only controls present in the page, and pin the cancel regression
 - **Consequences**: A new unwired endpoint fails the suite without adding a JS dependency; a removed control fails the suite; the project keeps its stdlib-only promise; 425 tests pass
+
+### ADR-083: A concurrent hash change invalidates the Similar group rebuild
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: rebuild_groups read the hash set, computed outside the DB lock and wrote the cache under a new lock; a scan committing a hash in between left that photo without a group until the next rebuild
+- **Decision**: Capture a sorted generation signature of the distinct hashes at read time and recheck it under the write lock; if it changed, skip the cache write and return 0 so the next scheduled rebuild includes the new photo
+- **Consequences**: A concurrent scan can no longer produce a partially stale group cache; the previous cache stays intact; one concurrency regression test proves the guard by failing when it is removed

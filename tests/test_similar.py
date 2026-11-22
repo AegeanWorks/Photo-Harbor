@@ -123,6 +123,31 @@ class SimilarCatalogTest(unittest.TestCase):
         finally:
             phash.hash_components = original
 
+    def test_concurrent_scan_changes_the_hash_set_and_the_write_is_skipped(self):
+        import photo_harbor.catalog as catalog_module
+        real = catalog_module.hash_components
+
+        def inject_scan(_values, radius=8, cancel_event=None):
+            # Stands in for a scan committing a new hash while the compute runs
+            # outside the DB lock; the write phase must notice the change.
+            self.lib.catalog.set_hash("ffffffffffffffff", "ffffffffffffffff")
+            return [["aaaaaaaaaaaaaaaa", "aaaaaaaaaaaa0000"]]
+
+        self.assertEqual(self.lib.catalog.rebuild_groups(radius=8), 2)
+        before = self.lib.catalog.similar_groups(viewer="main")
+        try:
+            catalog_module.hash_components = inject_scan
+            result = self.lib.catalog.rebuild_groups(radius=8)
+        finally:
+            catalog_module.hash_components = real
+        self.assertEqual(result, 0)
+        self.assertEqual(self.lib.catalog.similar_groups(viewer="main"), before)
+        with self.lib.db.lock:
+            inserted = self.lib.db.conn.execute(
+                "SELECT COUNT(*) FROM photo_hashes WHERE dhash = ?",
+                ("ffffffffffffffff",)).fetchone()[0]
+        self.assertEqual(inserted, 1)
+
     def test_cancel_fired_at_the_write_lock_does_not_commit_stale_groups(self):
         import photo_harbor.catalog as catalog_module
         real = catalog_module.hash_components
