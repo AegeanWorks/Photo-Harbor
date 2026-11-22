@@ -3,8 +3,8 @@
   "active_task": {
     "task_id": "hygiene-repair",
     "last_phase": "phase 4",
-    "active_phase": 4,
-    "status": "in_progress",
+    "active_phase": 5,
+    "status": "completed",
     "updated_at": 1795377588.9262178,
     "owner": "opencode:hy4-flash-free",
     "lease_until": 1795384788.9262178,
@@ -15,26 +15,12 @@
         "name": "photo-harbor",
         "path": "projects/photo-harbor"
       }
-    ]
+    ],
+    "completed_at": 1795377847.364129,
+    "completed_head": "1a1c5c212e8bf270a8e2024c8d4aa01b55a8b469",
+    "completed_tree": "7a7f89939d8fd489bb7357253cbb350453af266c"
   },
   "checkpoints": [
-    {
-      "task_id": "integrity-disk-repair",
-      "phase": "phase 1",
-      "phase_num": 1,
-      "description": "[1/2] Plan: also retire damage when a later full check re-reads the file and does not report it again, so a fix done in File Explorer clears the panel",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794160380.3856823,
-      "timestamp_str": "2026-11-08 20:53:00",
-      "agent": "commandcode:vscode",
-      "impact_assessment": {
-        "why": "The panel only cleared damage on a re-upload; a file repaired directly on disk stayed listed forever next to a check summary of 0 damaged.",
-        "benefits": "Both real repair paths clear the panel; still-damaged files stay listed; no schema.",
-        "risks": "contract: /api/integrity damaged list is narrower again; dependency: none; concurrency: RLock; state: relies on check writing damaged events before its summary.",
-        "mitigation": "five-case matrix probe, regression test for the still-damaged case, ADR-074 update, gates."
-      }
-    },
     {
       "task_id": "integrity-disk-repair",
       "phase": "phase 4",
@@ -287,6 +273,23 @@
           "path": "projects/photo-harbor"
         }
       ]
+    },
+    {
+      "task_id": "hygiene-repair",
+      "phase": "completed",
+      "phase_num": 5,
+      "description": "Task 'hygiene-repair' completed successfully.",
+      "status": "completed",
+      "timestamp": 1795377847.5275254,
+      "timestamp_str": "2026-11-22 23:04:07",
+      "agent": "opencode:hy4-flash-free",
+      "head": "1a1c5c212e8bf270a8e2024c8d4aa01b55a8b469",
+      "delivery": {
+        "roots": [
+          "."
+        ],
+        "forced": false
+      }
     }
   ]
 }
