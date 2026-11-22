@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `86`
-- **Total Classes**: `188`
+- **Total Classes**: `189`
 - **Total Top-Level Functions**: `129`
-- **Total Class Methods**: `816`
-- **Total Source Lines**: `12667`
+- **Total Class Methods**: `817`
+- **Total Source Lines**: `12732`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`86` module(s))
@@ -253,7 +253,7 @@
 ### [`photo_harbor/backup.py`](photo_harbor/backup.py)
 > *A second copy of the library's originals on another drive, so one disk failure loses nothing.*
 
-**Size**: `187` lines
+**Size**: `194` lines
 
 **Classes:**
 - `class BackupReport`
@@ -1487,7 +1487,7 @@
 ---
 
 ### [`tests/test_parts.py`](tests/test_parts.py)
-**Size**: `1042` lines
+**Size**: `1100` lines
 
 **Classes:**
 - `class RangeTest`
@@ -1540,6 +1540,8 @@
   - Method `.test_upload_label_uses_the_frozen_target()`
   - Method `.test_album_menu_resets_its_aria_state()`
   - Method `.test_similar_scan_has_an_abort_flag_checked_between_batches()`
+- `class BackupTempTest`
+  - Method `.test_two_mirrors_use_distinct_temporary_files()`
 - `class MapUiTest`
   - Method `.test_offline_map_is_embedded_and_wired()`
 - `class SidecarUiTest`

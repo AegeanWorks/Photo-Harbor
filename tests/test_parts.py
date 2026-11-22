@@ -399,6 +399,64 @@ class ClientStateFixUiTest(unittest.TestCase):
         self.assertIn("Scan stopped after", script)
 
 
+class BackupTempTest(unittest.TestCase):
+    def test_two_mirrors_use_distinct_temporary_files(self):
+        import shutil
+        import tempfile
+        import threading
+        from pathlib import Path
+        import photo_harbor.backup as backup_module
+
+        root = Path(tempfile.mkdtemp(prefix="harbor_backup_tmp_"))
+        self.addCleanup(shutil.rmtree, root, True)
+        source, target = root / "library", root / "backup"
+        source.mkdir()
+        target.mkdir()
+        (source / "one.jpg").write_bytes(b"a" * 16)
+
+        real_copy = backup_module.shutil.copyfile
+        temps = []
+        gate = threading.Event()
+        entered = threading.Event()
+
+        def recording_copy(src, dst):
+            temps.append(str(dst))
+            entered.set()
+            if not gate.wait(2):
+                raise AssertionError("mirror never released")
+            return real_copy(src, dst)
+
+        errors = []
+
+        def mirror():
+            try:
+                backup_module.mirror(source, target)
+            except Exception as exc:  # collect and assert in the main thread
+                errors.append(exc)
+
+        original = backup_module.shutil.copyfile
+        try:
+            backup_module.shutil.copyfile = recording_copy
+            first = threading.Thread(target=mirror)
+            first.start()
+            self.assertTrue(entered.wait(2))
+            second = threading.Thread(target=mirror)
+            second.start()
+            gate.set()
+            first.join(4)
+            second.join(4)
+        finally:
+            backup_module.shutil.copyfile = original
+
+        self.assertFalse(first.is_alive())
+        self.assertFalse(second.is_alive())
+        self.assertEqual(errors, [])
+        self.assertEqual(len(temps), 2)
+        self.assertEqual(len(set(temps)), 2, "two mirrors shared one temp file")
+        self.assertEqual((target / "one.jpg").read_bytes(), b"a" * 16)
+        self.assertEqual(list(target.glob(".tmp_*")), [])
+
+
 class MapUiTest(unittest.TestCase):
     def test_offline_map_is_embedded_and_wired(self):
         root = Path(__file__).resolve().parents[1]

@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import secrets
 import shutil
 import threading
 from dataclasses import dataclass
@@ -132,11 +133,17 @@ def mirror(source: Path, target: Path) -> BackupReport:
             except OSError:  # hygiene: allow unreadable backup falls through to re-copy
                 pass
         dest.parent.mkdir(parents=True, exist_ok=True)
-        tmp = dest.with_name(f".tmp_{dest.name}")
-        shutil.copyfile(path, tmp)
-        with open(tmp, "rb+") as handle:
-            os.fsync(handle.fileno())
-        replace_with_retry(tmp, dest)
+        # The server mirror and a CLI backup can copy the same library at once.
+        # A per-call temp name keeps the two writers from truncating each other's
+        # file or promoting a half-written copy (same pattern as write_atomic).
+        tmp = dest.with_name(f".tmp_{dest.name}.{os.getpid()}.{secrets.token_hex(4)}")
+        try:
+            shutil.copyfile(path, tmp)
+            with open(tmp, "rb+") as handle:
+                os.fsync(handle.fileno())
+            replace_with_retry(tmp, dest)
+        finally:
+            tmp.unlink(missing_ok=True)
         copied += 1
         total += size
     return BackupReport(copied, unchanged, total)
