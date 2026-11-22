@@ -1263,3 +1263,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: e30d67e added POST /api/similar/cancel but no UI called it, the event was only checked around the O(n) union-find, a cancel in the write-lock window could commit stale groups, and the tests used fakes with a pre-set event
 - **Decision**: Check the cancel event inside hash_components, recheck it under the write lock before the group delete, record a cancelled state on SimilarBuilder and expose it in the listing, and wire a Cancel grouping button into the Similar view with static UI and real-thread tests
 - **Consequences**: A long rebuild can actually be stopped; no stale group cache is committed after cancel; the UI shows 'grouping cancelled' and stops polling; the cancel endpoint is covered by 4 new tests (419 total)
+
+### ADR-081: Client state fixes C5, C9 and C6 are implemented
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: state_machines.md recorded fix decisions for a live upload label, an album-button aria leak and a scan that kept running after leaving the view, but none had been implemented
+- **Decision**: Render the frozen per-item target in the upload title, reset viewer-album-add aria-expanded whenever its menu hides, and check a similarAbort flag between scan batches that is set on view exit
+- **Consequences**: Upload labels match the destination that was chosen; the album control is accessible; leaving the Similar view stops the scan before the next batch (an in-flight batch still completes); three static UI tests guard the wiring

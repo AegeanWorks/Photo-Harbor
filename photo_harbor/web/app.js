@@ -27,7 +27,7 @@ const state = {
   generation: 0, total: 0, visible: 0, archived: 0, profile: null, people: [], me: null,
   owner: false, favorites: 0, albums: [], tags: [], selecting: false, selected: new Set(),
   bulkBusy: false,
-  viewerReturnFocus: null, compareReturnFocus: null, similarTimer: null,
+  viewerReturnFocus: null, compareReturnFocus: null, similarTimer: null, similarAbort: false,
 };
 
 function personName(id) {
@@ -1613,6 +1613,7 @@ async function loadSimilar() {
 async function scanSimilar() {
   const button = $("similar-scan");
   const label = button.textContent;
+  state.similarAbort = false;
   button.disabled = true;
   button.textContent = "Scanning…";
   let processed = 0;
@@ -1620,7 +1621,7 @@ async function scanSimilar() {
   let skipped = 0;
   let status = null;
   try {
-    for (let batch = 0; batch < 100; batch += 1) {
+    for (let batch = 0; batch < 100 && !state.similarAbort; batch += 1) {
       const result = await post("/api/similar/scan", { limit: 100 });
       processed += result.processed;
       indexed += result.indexed;
@@ -1631,9 +1632,13 @@ async function scanSimilar() {
       if (result.processed === 0 || status.missing === 0) break;
     }
     await loadSimilar();
-    if (status && status.ungrouped > 0) await startSimilarBuild();
-    toast(`Scanned ${processed.toLocaleString()}; ${indexed.toLocaleString()} hashed,`
-      + ` ${skipped.toLocaleString()} skipped`);
+    if (state.similarAbort) {
+      toast(`Scan stopped after ${processed.toLocaleString()} photos`);
+    } else {
+      if (status && status.ungrouped > 0) await startSimilarBuild();
+      toast(`Scanned ${processed.toLocaleString()}; ${indexed.toLocaleString()} hashed,`
+        + ` ${skipped.toLocaleString()} skipped`);
+    }
   } catch (error) {
     handle(error);
   } finally {
@@ -2210,8 +2215,11 @@ function uploadOne(item) {
 }
 
 function renderUploads() {
+  // Each item freezes its target when queued; the live selection may have changed.
+  const active = uploads.queue[0];
+  const target = (active && active.profile) || uploadTarget() || state.me;
   $("uploads-title").textContent = uploads.running
-    ? `Uploading · ${uploads.done} of ${uploads.total} done · to ${personName(uploadTarget() || state.me)}`
+    ? `Uploading · ${uploads.done} of ${uploads.total} done · to ${personName(target)}`
     : `${uploads.stored} added · ${uploads.total - uploads.stored} skipped or failed`;
   $("uploads-progress").style.width = `${uploads.total ? (uploads.done / uploads.total) * 100 : 0}%`;
 }
@@ -2469,11 +2477,13 @@ function toggleAlbumMenu() {
   const box = $("viewer-albums");
   if (!box.hidden) {
     box.hidden = true;
+    $("viewer-album-add").setAttribute("aria-expanded", "false");
     return;
   }
   hideDetails();
   $("viewer-tags").hidden = true;
   $("viewer-tag-add").setAttribute("aria-expanded", "false");
+  $("viewer-album-add").setAttribute("aria-expanded", "true");
   const photo = state.photos[state.viewing];
   if (!photo) return;
   box.replaceChildren();
@@ -2485,6 +2495,7 @@ function toggleAlbumMenu() {
         const result = await post("/api/album-photos",
           { album: album.id, sha256: photo.sha256, member: true });
         box.hidden = true;
+        $("viewer-album-add").setAttribute("aria-expanded", "false");
         toast(result.changed ? `Added to “${album.name}”` : `Already in “${album.name}”`);
         await loadAlbums();
       } catch (error) {
@@ -2794,6 +2805,8 @@ function show(view) {
   if (view !== "similar") {
     clearTimeout(state.similarTimer);
     state.similarTimer = null;
+    // A batch already in flight finishes; the loop stops before the next one.
+    state.similarAbort = true;
     if (!$("similar-compare").hidden) closeCompare();
   }
   for (const tab of document.querySelectorAll("[role=tab]")) {

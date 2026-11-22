@@ -375,6 +375,30 @@ class SimilarUiTest(unittest.TestCase):
         self.assertNotIn("deleteSimilar", script)
 
 
+class ClientStateFixUiTest(unittest.TestCase):
+    def test_upload_label_uses_the_frozen_target(self):
+        root = Path(__file__).resolve().parents[1]
+        script = (root / "photo_harbor" / "web" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("const active = uploads.queue[0];", script)
+        self.assertIn("active.profile", script)
+        self.assertIn("const target = (active && active.profile)", script)
+
+    def test_album_menu_resets_its_aria_state(self):
+        root = Path(__file__).resolve().parents[1]
+        script = (root / "photo_harbor" / "web" / "app.js").read_text(encoding="utf-8")
+        self.assertIn('$("viewer-album-add").setAttribute("aria-expanded", "false");', script)
+        self.assertIn('$("viewer-album-add").setAttribute("aria-expanded", "true");', script)
+
+    def test_similar_scan_has_an_abort_flag_checked_between_batches(self):
+        root = Path(__file__).resolve().parents[1]
+        script = (root / "photo_harbor" / "web" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("similarAbort", script)
+        self.assertIn("state.similarAbort = false", script)
+        self.assertIn("batch < 100 && !state.similarAbort", script)
+        self.assertIn("state.similarAbort = true", script)
+        self.assertIn("Scan stopped after", script)
+
+
 class MapUiTest(unittest.TestCase):
     def test_offline_map_is_embedded_and_wired(self):
         root = Path(__file__).resolve().parents[1]

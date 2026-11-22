@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `85`
-- **Total Classes**: `186`
+- **Total Classes**: `187`
 - **Total Top-Level Functions**: `126`
-- **Total Class Methods**: `808`
-- **Total Source Lines**: `12492`
+- **Total Class Methods**: `811`
+- **Total Source Lines**: `12516`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`85` module(s))
@@ -1487,7 +1487,7 @@
 ---
 
 ### [`tests/test_parts.py`](tests/test_parts.py)
-**Size**: `1018` lines
+**Size**: `1042` lines
 
 **Classes:**
 - `class RangeTest`
@@ -1536,6 +1536,10 @@
   - Method `.test_gallery_cameras_are_reachable_and_wired()`
 - `class SimilarUiTest`
   - Method `.test_similar_review_is_read_only_and_wired()`
+- `class ClientStateFixUiTest`
+  - Method `.test_upload_label_uses_the_frozen_target()`
+  - Method `.test_album_menu_resets_its_aria_state()`
+  - Method `.test_similar_scan_has_an_abort_flag_checked_between_batches()`
 - `class MapUiTest`
   - Method `.test_offline_map_is_embedded_and_wired()`
 - `class SidecarUiTest`
