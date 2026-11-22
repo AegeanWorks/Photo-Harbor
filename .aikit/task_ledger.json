@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "hygiene-repair",
+    "task_id": "similar-cancel-complete",
     "last_phase": "phase 4",
-    "active_phase": 5,
-    "status": "completed",
-    "updated_at": 1795377588.9262178,
+    "active_phase": 4,
+    "status": "in_progress",
+    "updated_at": 1795380323.3885229,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795384788.9262178,
+    "lease_until": 1795387523.3885229,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -15,33 +15,9 @@
         "name": "photo-harbor",
         "path": "projects/photo-harbor"
       }
-    ],
-    "completed_at": 1795377847.364129,
-    "completed_head": "1a1c5c212e8bf270a8e2024c8d4aa01b55a8b469",
-    "completed_tree": "7a7f89939d8fd489bb7357253cbb350453af266c"
+    ]
   },
   "checkpoints": [
-    {
-      "task_id": "integrity-disk-repair",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[2/2] Disk repair clears: 322 tests OK; 4/4 gates; five-case matrix correct; still-damaged file stays listed; checklists: passed",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794160387.0153656,
-      "timestamp_str": "2026-11-08 20:53:07",
-      "agent": "commandcode:vscode"
-    },
-    {
-      "task_id": "integrity-disk-repair",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'integrity-disk-repair' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794160413.4956386,
-      "timestamp_str": "2026-11-08 20:53:33",
-      "agent": "commandcode:vscode"
-    },
     {
       "task_id": "head-semantics",
       "phase": "phase 1",
@@ -290,6 +266,48 @@
         ],
         "forced": false
       }
+    },
+    {
+      "task_id": "similar-cancel-complete",
+      "phase": "phase 2",
+      "phase_num": 2,
+      "description": "[1/4] Plan: finish the Similar rebuild cancellation (UI wiring, cooperative cancel, race fix, real tests)",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795378549.102207,
+      "timestamp_str": "2026-11-22 23:15:49",
+      "agent": "opencode:hy4-flash-free",
+      "impact_assessment": {
+        "why": "The cancel endpoint landed in e30d67e but has no UI path, does not stop the expensive union-find, has a commit race, and is only tested with fakes",
+        "benefits": "Users can actually stop a long rebuild; no stale groups committed after cancel; the suite catches missing API/UI wiring",
+        "risks": "contract: cancel API response shape and Similar status; dependency: none (stdlib only); concurrency: background thread and shared SQLite; state: group cache consistency",
+        "mitigation": "Keep the endpoint and response shape, re-check the event inside the write lock, add real-thread tests, verify 415+ tests and 4/4 gates"
+      },
+      "plan_digest": "f37b72f09ce35c1e5528a4e88d918070ee7d18cfcdc1d938c97db54e073f3746",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "task_id": "similar-cancel-complete",
+      "phase": "phase 4",
+      "phase_num": 4,
+      "description": "Cancel endpoint wired into Similar view, cooperative mid-scan cancel, write-lock race closed, cancelled state surfaced; 4 new tests, 419 pass, 4/4 gates, live UI reviewed",
+      "files_affected": [],
+      "status": "in_progress",
+      "timestamp": 1795380323.3885229,
+      "timestamp_str": "2026-11-22 23:45:23",
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
     }
   ]
 }

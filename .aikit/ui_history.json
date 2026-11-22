@@ -518,5 +518,67 @@
     "final_snapshot_entries": 0,
     "surface_digest": "5548f8c68ab3d9c2a71be3468cff1d217ece8095817d56ae45088fbd1b52aecf",
     "baseline_digest": "5548f8c68ab3d9c2a71be3468cff1d217ece8095817d56ae45088fbd1b52aecf"
+  },
+  {
+    "schema": 1,
+    "surface": "app",
+    "mode": "visual",
+    "visual_change": true,
+    "changed_paths": [
+      ".aikit/codebase_map.md",
+      ".aikit/decisions.md",
+      "photo_harbor/catalog.py",
+      "photo_harbor/phash.py",
+      "photo_harbor/similar_api.py",
+      "photo_harbor/similar_builder.py",
+      "photo_harbor/web/app.js",
+      "photo_harbor/web/index.html",
+      "tests/test_parts.py",
+      "tests/test_similar.py"
+    ],
+    "no_visual_reason": "",
+    "baseline_commit": "ee23a5cdcccb9e6a9069c9455920808ced067f9b",
+    "contract_hash": "e6a6ab9cc22aa075445290d1d2dae56b11c08c26e9a134df5fe0463aeef38e66",
+    "started_at": 1795380070.7521813,
+    "finished_at": 1795380322.8348365,
+    "strikes": 1,
+    "reviewer": "opencode:hy4-flash-free",
+    "review": {
+      "reviewer": "opencode:hy4-flash-free",
+      "surface": "app",
+      "surface_digest": "bac6ad2d2eb8a758402b6bab3a6b36235f2f63cde1d5b38c487e0726fb40c910",
+      "snapshot_digest": "",
+      "snapshot_entries": 0,
+      "visual": true,
+      "reviewed_at": 1795380322.8348389,
+      "scoped_paths": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        "photo_harbor/catalog.py",
+        "photo_harbor/phash.py",
+        "photo_harbor/similar_api.py",
+        "photo_harbor/similar_builder.py",
+        "photo_harbor/web/app.js",
+        "photo_harbor/web/index.html",
+        "tests/test_parts.py",
+        "tests/test_similar.py"
+      ],
+      "scoped_digest": "02ff9a3d176f49647b4f766b4c5180d14f197849354e1162c2150f412da5d0d4"
+    },
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_parts.py",
+        "reason": "static UI contract asserts the cancel button wiring"
+      },
+      {
+        "path": "tests/test_similar.py",
+        "reason": "real-thread, race and route tests for the cancel feature"
+      }
+    ],
+    "final_snapshot_digest": "",
+    "final_snapshot_entries": 0,
+    "surface_digest": "bac6ad2d2eb8a758402b6bab3a6b36235f2f63cde1d5b38c487e0726fb40c910",
+    "baseline_digest": "5548f8c68ab3d9c2a71be3468cff1d217ece8095817d56ae45088fbd1b52aecf"
   }
 ]
