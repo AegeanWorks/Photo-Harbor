@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `85`
+- **Total Python Modules**: `90`
 - **Total Classes**: `186`
-- **Total Top-Level Functions**: `126`
-- **Total Class Methods**: `803`
-- **Total Source Lines**: `12373`
+- **Total Top-Level Functions**: `129`
+- **Total Class Methods**: `808`
+- **Total Source Lines**: `12925`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`85` module(s))
+- **Indexed**: python (`90` module(s))
 - **Not indexed by this map**: java (`4` file(s)), javascript (`3` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -32,6 +32,50 @@
 - `def find_java()`
 - `def run(command, env, cwd)`
 - `def main()`
+
+---
+
+### [`apply_cancel_backend.py`](apply_cancel_backend.py)
+> *Apply the Similar cancellation backend fixes (temporary helper).*
+
+**Size**: `110` lines
+
+**Functions:**
+- `def replace(path, old, new, count)`
+
+---
+
+### [`apply_cancel_tests.py`](apply_cancel_tests.py)
+> *Add real cancellation tests (temporary helper).*
+
+**Size**: `199` lines
+
+**Functions:**
+- `def replace(path, old, new, count)`
+
+---
+
+### [`apply_cancel_ui.py`](apply_cancel_ui.py)
+> *Apply the Similar cancellation UI wiring (temporary helper).*
+
+**Size**: `74` lines
+
+**Functions:**
+- `def replace(path, old, new, count)`
+
+---
+
+### [`fix_private_test.py`](fix_private_test.py)
+> *Hold the catalog directly instead of reaching through the builder's private field.*
+
+**Size**: `30` lines
+
+---
+
+### [`fix_route_test.py`](fix_route_test.py)
+> *Replace the route-wiring test with a real HarborApp construction.*
+
+**Size**: `20` lines
 
 ---
 
@@ -313,7 +357,7 @@
 ### [`photo_harbor/catalog.py`](photo_harbor/catalog.py)
 > *The index of stored originals: one row per distinct file, keyed by SHA-256.*
 
-**Size**: `479` lines
+**Size**: `484` lines
 
 **Classes:**
 - `class Catalog`
@@ -689,14 +733,14 @@
 ### [`photo_harbor/phash.py`](photo_harbor/phash.py)
 > *A small perceptual difference hash for the read-only Similar review.*
 
-**Size**: `114` lines
+**Size**: `119` lines
 
 **Functions:**
 - `def hash_pixels(pixels)` - *A 64-bit difference hash as 16 hex digits, or None for the wrong pixel count.*
 - `def hamming(left, right)` - *How many bits differ between two 16-hex perceptual hashes.*
 - `def _bands(radius)` - *Split 64 bits into more than ``radius`` bands, so a pair within radius shares one band.*
 - `def hash_bands(dhash, radius)` - *``(band, signature)`` keys for the cached radius-8 candidate index.*
-- `def hash_components(hashes, radius)` - *Connected groups of valid hashes whose bits differ by at most ``radius``.*
+- `def hash_components(hashes, radius, cancel_event)` - *Connected groups of valid hashes whose bits differ by at most ``radius``.*
 - `def read_dhash(path)` - *Perceptual hash from the original, or None without Pillow or a readable image.*
 
 ---
@@ -891,7 +935,7 @@
 ### [`photo_harbor/similar_api.py`](photo_harbor/similar_api.py)
 > *Read-only Similar review: perceptual hashes, no automatic deletion.*
 
-**Size**: `76` lines
+**Size**: `77` lines
 
 **Classes:**
 - `class SimilarApi`
@@ -908,7 +952,7 @@
 ### [`photo_harbor/similar_builder.py`](photo_harbor/similar_builder.py)
 > *One background rebuild of the cached Similar groups.*
 
-**Size**: `48` lines
+**Size**: `59` lines
 
 **Classes:**
 - `class SimilarBuilder`
@@ -916,6 +960,7 @@
   - Method `.start()` - *Start a rebuild unless one is already running; True when this call started it.*
   - Method `.running()`
   - Method `.error()`
+  - Method `.cancelled()` - *Whether the last build was stopped by cancel() rather than finishing.*
   - Method `.cancel()` - *Signal the current rebuild to stop; True when there was a running build.*
   - Method `._run()`
 
@@ -1486,7 +1531,7 @@
 ---
 
 ### [`tests/test_parts.py`](tests/test_parts.py)
-**Size**: `1013` lines
+**Size**: `1018` lines
 
 **Classes:**
 - `class RangeTest`
@@ -1781,7 +1826,7 @@
 ---
 
 ### [`tests/test_similar.py`](tests/test_similar.py)
-**Size**: `218` lines
+**Size**: `310` lines
 
 **Classes:**
 - `class HashTest`
@@ -1793,13 +1838,17 @@
   - Method `.test_existing_hashes_are_grouped_by_a_rebuild()`
   - Method `.test_archiving_removes_a_photo_from_the_review()`
   - Method `.test_another_person_sees_only_their_copies()`
-  - Method `.test_rebuild_groups_can_be_cancelled()`
+  - Method `.test_rebuild_groups_honours_a_pre_set_cancel()`
+  - Method `.test_hash_components_stops_mid_scan_when_cancelled()`
+  - Method `.test_cancel_fired_at_the_write_lock_does_not_commit_stale_groups()`
 - `class SimilarApiTest`
   - Method `.setUp()`
   - Method `._request(method, path, body)`
   - Method `.test_scan_indexes_visible_photos_and_listing_groups_them()`
   - Method `.test_build_endpoint_starts_the_background_worker()`
-  - Method `.test_cancel_endpoint_signals_the_background_worker()`
+  - Method `.test_cancel_endpoint_signals_a_real_background_worker()`
+  - Method `.test_start_clears_a_previous_cancel()`
+  - Method `.test_cancel_route_is_registered()`
   - Method `.test_unreadable_files_are_skipped_once()`
 - `class SimilarMigrationTest`
   - Method `.test_a_format_11_catalog_gains_the_hash_cache()`

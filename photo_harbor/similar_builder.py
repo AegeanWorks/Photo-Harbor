@@ -11,6 +11,7 @@ class SimilarBuilder:
         self._thread = None
         self._error = None
         self._cancel_event = threading.Event()
+        self._cancelled = False
 
     def start(self) -> bool:
         """Start a rebuild unless one is already running; True when this call started it."""
@@ -18,6 +19,7 @@ class SimilarBuilder:
             if self._thread is not None and self._thread.is_alive():
                 return False
             self._error = None
+            self._cancelled = False
             self._cancel_event.clear()
             self._thread = threading.Thread(target=self._run, name="harbor-similar",
                                             daemon=True)
@@ -31,6 +33,11 @@ class SimilarBuilder:
     def error(self):
         with self._lock:
             return self._error
+
+    def cancelled(self) -> bool:
+        """Whether the last build was stopped by cancel() rather than finishing."""
+        with self._lock:
+            return self._cancelled
 
     def cancel(self) -> bool:
         """Signal the current rebuild to stop; True when there was a running build."""
@@ -46,3 +53,7 @@ class SimilarBuilder:
         except Exception as exc:  # hygiene: allow the background worker reports any failure
             with self._lock:
                 self._error = str(exc)
+        finally:
+            if self._cancel_event.is_set():
+                with self._lock:
+                    self._cancelled = True

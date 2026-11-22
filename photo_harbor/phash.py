@@ -47,8 +47,9 @@ def hash_bands(dhash: str, radius: int = 8) -> list:
             for number, (shift, mask) in enumerate(_bands(radius))]
 
 
-def hash_components(hashes, radius: int = 4) -> list:
+def hash_components(hashes, radius: int = 4, cancel_event=None) -> list:
     """Connected groups of valid hashes whose bits differ by at most ``radius``.
+    A set ``cancel_event`` stops the O(n) scan early and returns no groups.
 
     The band index is the pigeonhole guarantee: with ``radius + 1`` bands, any pair
     within the radius has at least one exactly equal band, so no pair is missed.
@@ -68,6 +69,8 @@ def hash_components(hashes, radius: int = 4) -> list:
     bands = _bands(radius)
     index = {}
     for value in unique:
+        if cancel_event is not None and cancel_event.is_set():
+            return []
         for number, (shift, mask) in enumerate(bands):
             index.setdefault((number, (numbers[value] >> shift) & mask), []).append(value)
     parent = {value: value for value in unique}
@@ -84,6 +87,8 @@ def hash_components(hashes, radius: int = 4) -> list:
             parent[right] = left
 
     for value in unique:
+        if cancel_event is not None and cancel_event.is_set():
+            return []
         seen = set()
         for number, (shift, mask) in enumerate(bands):
             for other in index[(number, (numbers[value] >> shift) & mask)]:

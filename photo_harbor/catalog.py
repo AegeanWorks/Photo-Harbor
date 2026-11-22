@@ -301,13 +301,18 @@ class Catalog:
         if cancel_event and cancel_event.is_set():
             return 0
         
-        components = hash_components((row[0] for row in rows), radius=radius)
+        components = hash_components((row[0] for row in rows), radius=radius,
+                                     cancel_event=cancel_event)
         
         # Check for cancellation after expensive operation
         if cancel_event and cancel_event.is_set():
             return 0
         
         with self._db.lock:
+            # Recheck under the write lock: a cancel fired between the previous
+            # check and here must not commit a stale group cache.
+            if cancel_event and cancel_event.is_set():
+                return 0
             self._db.conn.execute("SAVEPOINT rebuild_groups")
             try:
                 self._db.conn.execute("DELETE FROM hash_groups")

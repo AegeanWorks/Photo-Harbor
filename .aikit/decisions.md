@@ -1256,3 +1256,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
   open shows a form the user can actually see; a double-clicked bulk action runs once. The
   field list for a scope filter can no longer drift: three literals had already lost `format`
   and `missing`. Deferred: a reducer rewrite and scan cancellation tokens (R1, R2).
+
+### ADR-080: Similar rebuild cancellation is cooperative, observable and reachable
+- **Date**: 2026-11-22
+- **Status**: Accepted
+- **Context**: e30d67e added POST /api/similar/cancel but no UI called it, the event was only checked around the O(n) union-find, a cancel in the write-lock window could commit stale groups, and the tests used fakes with a pre-set event
+- **Decision**: Check the cancel event inside hash_components, recheck it under the write lock before the group delete, record a cancelled state on SimilarBuilder and expose it in the listing, and wire a Cancel grouping button into the Similar view with static UI and real-thread tests
+- **Consequences**: A long rebuild can actually be stopped; no stale group cache is committed after cancel; the UI shows 'grouping cancelled' and stops polling; the cancel endpoint is covered by 4 new tests (419 total)

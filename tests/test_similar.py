@@ -1,5 +1,7 @@
 import io
 import json
+import threading
+import time
 import unittest
 
 from photo_harbor.archive import ArchiveBook
@@ -8,6 +10,7 @@ from photo_harbor.messages import Request
 from photo_harbor.phash import hash_bands, hash_components, hash_pixels, hamming
 from photo_harbor.records import Identity
 from photo_harbor.similar_api import SimilarApi
+from photo_harbor.similar_builder import SimilarBuilder
 from tests.library_fixture import FIXED_NOW, Library, sha
 
 
@@ -84,21 +87,56 @@ class SimilarCatalogTest(unittest.TestCase):
         self.assertEqual(status["total"], 0)
         self.assertEqual(self.lib.catalog.similar_groups(profile="ayse", viewer="ayse"), [])
 
-    def test_rebuild_groups_can_be_cancelled(self):
-        import threading
-        # setUp already set hashes for one, two, three (four is skip)
-        # one and two have similar hashes, three is different -> 2 groups
-        
-        # Test cancellation before the operation
+    def test_rebuild_groups_honours_a_pre_set_cancel(self):
         cancel_event = threading.Event()
         cancel_event.set()
-        result = self.lib.catalog.rebuild_groups(radius=8, cancel_event=cancel_event)
+        self.assertEqual(self.lib.catalog.rebuild_groups(radius=8,
+                                                          cancel_event=cancel_event), 0)
+        self.assertEqual(self.lib.catalog.similar_groups(), [])
+
+    def test_hash_components_stops_mid_scan_when_cancelled(self):
+        hashes = [f"{i:016x}" for i in range(200)]
+        self.assertEqual(len(hash_components(hashes, radius=8)), 1)
+        event = threading.Event()
+        calls = {"n": 0}
+        # A large set makes the union-find loop long enough that a mid-flight
+        # cancel must return before all candidates are visited.
+        def stop_early(_value):
+            calls["n"] += 1
+            if calls["n"] == 5:
+                event.set()
+
+        original = hash_components
+        try:
+            import photo_harbor.phash as phash
+            real_union = phash.hash_components
+            def watched(values, radius=4, cancel_event=None):
+                # Drive the real function with an event that flips mid-scan.
+                class Flip:
+                    def is_set(self):
+                        stop_early(None)
+                        return event.is_set()
+                return real_union(values, radius=radius, cancel_event=Flip())
+            phash.hash_components = watched
+            self.assertEqual(watched(hashes, 8, event), [])
+            self.assertGreaterEqual(calls["n"], 5)
+        finally:
+            phash.hash_components = original
+
+    def test_cancel_fired_at_the_write_lock_does_not_commit_stale_groups(self):
+        import photo_harbor.catalog as catalog_module
+        real = catalog_module.hash_components
+        event = threading.Event()
+        def cancel_at_compute(_values, radius=8, cancel_event=None):
+            event.set()
+            return [["0000000000000000"]]
+        try:
+            catalog_module.hash_components = cancel_at_compute
+            result = self.lib.catalog.rebuild_groups(radius=8, cancel_event=event)
+        finally:
+            catalog_module.hash_components = real
         self.assertEqual(result, 0)
-        
-        # Test normal operation when not cancelled
-        cancel_event.clear()
-        result = self.lib.catalog.rebuild_groups(radius=8, cancel_event=cancel_event)
-        self.assertEqual(result, 2)  # one+two form one group, three forms another
+        self.assertEqual(self.lib.catalog.similar_groups(), [])
 
 
 class SimilarApiTest(unittest.TestCase):
@@ -150,30 +188,84 @@ class SimilarApiTest(unittest.TestCase):
         result = json.loads(api.build(self._request("POST", "/api/similar/build")).body)
         self.assertEqual((result["started"], builder.started), (True, 1))
 
-    def test_cancel_endpoint_signals_the_background_worker(self):
-        class _Builder:
+    def test_cancel_endpoint_signals_a_real_background_worker(self):
+        class SlowCatalog:
             def __init__(self):
-                self.cancelled = False
+                self.started = threading.Event()
 
-            def start(self):
-                return False
+            def rebuild_groups(self, radius=8, cancel_event=None):
+                self.started.set()
+                while not cancel_event.is_set():
+                    time.sleep(0.001)
+                return 0
 
-            def running(self):
-                return True
-
-            def error(self):
-                return None
-
-            def cancel(self):
-                self.cancelled = True
-                return True
-
-        builder = _Builder()
+        catalog = SlowCatalog()
+        builder = SimilarBuilder(catalog)
         api = SimilarApi(self.lib.catalog, self.lib.store,
                          dhash=lambda path: None, builder=builder)
+        self.assertTrue(json.loads(api.build(self._request(
+            "POST", "/api/similar/build")).body)["started"])
+        self.assertTrue(catalog.started.wait(2))
+        self.assertTrue(builder.running())
         result = json.loads(api.cancel(self._request("POST", "/api/similar/cancel")).body)
-        self.assertEqual(result["cancelled"], True)
-        self.assertTrue(builder.cancelled)
+        self.assertEqual((result["cancelled"], result["building"]), (True, True))
+        deadline = time.time() + 2
+        while builder.running() and time.time() < deadline:
+            time.sleep(0.005)
+        self.assertFalse(builder.running())
+        self.assertTrue(builder.cancelled())
+        listing = json.loads(api.listing(self._request()).body)
+        self.assertTrue(listing["cancelled"])
+
+    def test_start_clears_a_previous_cancel(self):
+        class BlockOnceCatalog:
+            def __init__(self):
+                self.calls = 0
+                self.started = threading.Event()
+
+            def rebuild_groups(self, radius=8, cancel_event=None):
+                self.calls += 1
+                if self.calls == 1:
+                    self.started.set()
+                    while not cancel_event.is_set():
+                        time.sleep(0.001)
+                return 0
+
+        catalog = BlockOnceCatalog()
+        builder = SimilarBuilder(catalog)
+        self.assertTrue(builder.start())
+        self.assertTrue(catalog.started.wait(2))
+        self.assertTrue(builder.cancel())
+        deadline = time.time() + 2
+        while builder.running() and time.time() < deadline:
+            time.sleep(0.005)
+        self.assertTrue(builder.cancelled())
+
+        self.assertTrue(builder.start())
+        deadline = time.time() + 2
+        while builder.running() and time.time() < deadline:
+            time.sleep(0.005)
+        self.assertFalse(builder.cancelled())
+
+    def test_cancel_route_is_registered(self):
+        import shutil
+        import tempfile
+        from pathlib import Path
+        from photo_harbor.app import HarborApp
+        from photo_harbor.config import load_or_create
+
+        class NoPreviews:
+            enabled = False
+
+            def preview(self, *args, **kwargs):
+                return None
+
+        root = Path(tempfile.mkdtemp(prefix="harbor_cancel_"))
+        self.addCleanup(shutil.rmtree, root, True)
+        app = HarborApp(load_or_create(root), port=0, thumbs=NoPreviews(),
+                        now=lambda: FIXED_NOW, password_iterations=1000)
+        self.addCleanup(app.close)
+        self.assertIsNotNone(app.router.match("POST", "/api/similar/cancel"))
 
     def test_unreadable_files_are_skipped_once(self):
         api = SimilarApi(self.lib.catalog, self.lib.store, dhash=lambda path: None)

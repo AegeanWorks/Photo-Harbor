@@ -35,6 +35,7 @@ class SimilarApi:
             "threshold": RADIUS,
             "building": self._builder.running(),
             "build_error": self._builder.error(),
+            "cancelled": bool(getattr(self._builder, "cancelled", lambda: False)()),
             "groups": [{"group": group, "count": len(records),
                         "photos": [photo_json(record) for record in records]}
                        for group, records in groups],

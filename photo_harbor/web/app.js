@@ -1560,10 +1560,14 @@ async function loadSimilar() {
     `${status.indexed.toLocaleString()} hashed · ${status.grouped.toLocaleString()} grouped`
     + ` · ${status.ungrouped.toLocaleString()} waiting · ${status.missing.toLocaleString()} unscanned`
     + ` · ${status.skipped.toLocaleString()} skipped`
-    + (data.building ? " · grouping…" : data.build_error ? ` · ${data.build_error}` : "");
+    + (data.building ? " · grouping…" : data.cancelled ? " · grouping cancelled"
+       : data.build_error ? ` · ${data.build_error}` : "");
   const build = $("similar-build");
   build.disabled = data.building;
   build.textContent = data.building ? "Grouping…" : "Build groups";
+  const cancel = $("similar-cancel");
+  cancel.hidden = !data.building;
+  cancel.disabled = false;
   clearTimeout(state.similarTimer);
   state.similarTimer = null;
   if (data.building) {
@@ -1674,6 +1678,19 @@ async function startSimilarBuild() {
     await loadSimilar();
   } catch (error) {
     handle(error);
+  }
+}
+
+async function cancelSimilarBuild() {
+  const button = $("similar-cancel");
+  button.disabled = true;
+  try {
+    await post("/api/similar/cancel", {});
+    await loadSimilar();
+  } catch (error) {
+    handle(error);
+  } finally {
+    button.disabled = false;
   }
 }
 
@@ -2124,6 +2141,7 @@ function wireBrowser() {
   });
   $("similar-scan").addEventListener("click", scanSimilar);
   $("similar-build").addEventListener("click", startSimilarBuild);
+  $("similar-cancel").addEventListener("click", cancelSimilarBuild);
   document.addEventListener("click", (event) => {
     if (!event.target.closest(".select-album-wrap")) {
       hideSelectAlbums();
