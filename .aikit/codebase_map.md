@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `90`
+- **Total Python Modules**: `85`
 - **Total Classes**: `186`
-- **Total Top-Level Functions**: `129`
+- **Total Top-Level Functions**: `126`
 - **Total Class Methods**: `808`
-- **Total Source Lines**: `12925`
+- **Total Source Lines**: `12492`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`90` module(s))
+- **Indexed**: python (`85` module(s))
 - **Not indexed by this map**: java (`4` file(s)), javascript (`3` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -32,50 +32,6 @@
 - `def find_java()`
 - `def run(command, env, cwd)`
 - `def main()`
-
----
-
-### [`apply_cancel_backend.py`](apply_cancel_backend.py)
-> *Apply the Similar cancellation backend fixes (temporary helper).*
-
-**Size**: `110` lines
-
-**Functions:**
-- `def replace(path, old, new, count)`
-
----
-
-### [`apply_cancel_tests.py`](apply_cancel_tests.py)
-> *Add real cancellation tests (temporary helper).*
-
-**Size**: `199` lines
-
-**Functions:**
-- `def replace(path, old, new, count)`
-
----
-
-### [`apply_cancel_ui.py`](apply_cancel_ui.py)
-> *Apply the Similar cancellation UI wiring (temporary helper).*
-
-**Size**: `74` lines
-
-**Functions:**
-- `def replace(path, old, new, count)`
-
----
-
-### [`fix_private_test.py`](fix_private_test.py)
-> *Hold the catalog directly instead of reaching through the builder's private field.*
-
-**Size**: `30` lines
-
----
-
-### [`fix_route_test.py`](fix_route_test.py)
-> *Replace the route-wiring test with a real HarborApp construction.*
-
-**Size**: `20` lines
 
 ---
 
