@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `87`
+- **Total Python Modules**: `86`
 - **Total Classes**: `188`
 - **Total Top-Level Functions**: `129`
 - **Total Class Methods**: `815`
-- **Total Source Lines**: `12645`
+- **Total Source Lines**: `12632`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`87` module(s))
+- **Indexed**: python (`86` module(s))
 - **Not indexed by this map**: java (`4` file(s)), javascript (`3` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -32,11 +32,6 @@
 - `def find_java()`
 - `def run(command, env, cwd)`
 - `def main()`
-
----
-
-### [`fix_readme.py`](fix_readme.py)
-**Size**: `13` lines
 
 ---
 
