@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `85`
-- **Total Classes**: `187`
-- **Total Top-Level Functions**: `126`
-- **Total Class Methods**: `811`
-- **Total Source Lines**: `12516`
+- **Total Python Modules**: `87`
+- **Total Classes**: `188`
+- **Total Top-Level Functions**: `129`
+- **Total Class Methods**: `815`
+- **Total Source Lines**: `12645`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`85` module(s))
+- **Indexed**: python (`87` module(s))
 - **Not indexed by this map**: java (`4` file(s)), javascript (`3` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -32,6 +32,11 @@
 - `def find_java()`
 - `def run(command, env, cwd)`
 - `def main()`
+
+---
+
+### [`fix_readme.py`](fix_readme.py)
+**Size**: `13` lines
 
 ---
 
@@ -1920,5 +1925,24 @@
   - Method `.test_another_person_cannot_restore_or_delete_the_entry()`
 - `class TrashMigrationTest`
   - Method `.test_a_format_5_catalog_gains_the_trash_table()`
+
+---
+
+### [`tests/test_ui_contract.py`](tests/test_ui_contract.py)
+> *Static contract between the gallery script and its page (stdlib only).*
+
+**Size**: `116` lines
+
+**Classes:**
+- `class UiContractTest`
+  - Method `.setUpClass()`
+  - Method `.test_every_post_endpoint_is_reachable_from_a_control_or_startup()`
+  - Method `.test_controls_referenced_by_wired_handlers_exist_in_the_page()`
+  - Method `.test_the_cancel_endpoint_is_part_of_the_contract()`
+
+**Functions:**
+- `def _functions(script)` - *Return {name: (start, end)} for each top-level function.*
+- `def _enclosing(functions, position)`
+- `def _wired_functions(script, functions)` - *Function names reachable from a listener or the startup block.*
 
 ---

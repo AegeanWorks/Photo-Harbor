@@ -1270,3 +1270,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: state_machines.md recorded fix decisions for a live upload label, an album-button aria leak and a scan that kept running after leaving the view, but none had been implemented
 - **Decision**: Render the frozen per-item target in the upload title, reset viewer-album-add aria-expanded whenever its menu hides, and check a similarAbort flag between scan batches that is set on view exit
 - **Consequences**: Upload labels match the destination that was chosen; the album control is accessible; leaving the Similar view stops the scan before the next batch (an in-flight batch still completes); three static UI tests guard the wiring
+
+### ADR-082: A stdlib contract test links UI controls to API calls
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: UI coverage was static string assertions; the dead /api/similar/cancel endpoint passed 415 tests because no test tied API calls to controls
+- **Decision**: Add tests/test_ui_contract.py: parse app.js and index.html with the standard library, require every user-triggered POST endpoint to be reachable from a listener or startup, require wired handlers to reference only controls present in the page, and pin the cancel regression
+- **Consequences**: A new unwired endpoint fails the suite without adding a JS dependency; a removed control fails the suite; the project keeps its stdlib-only promise; 425 tests pass
