@@ -9,8 +9,8 @@
 - **Total Python Modules**: `85`
 - **Total Classes**: `186`
 - **Total Top-Level Functions**: `126`
-- **Total Class Methods**: `799`
-- **Total Source Lines**: `12299`
+- **Total Class Methods**: `803`
+- **Total Source Lines**: `12373`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`85` module(s))
@@ -25,7 +25,7 @@
 ### [`android/build.py`](android/build.py)
 > *Build a signed debug APK with the Android SDK tools; no Gradle or runtime libraries.*
 
-**Size**: `129` lines (`5091` bytes)
+**Size**: `129` lines
 
 **Functions:**
 - `def find_sdk()`
@@ -38,14 +38,14 @@
 ### [`photo_harbor/__init__.py`](photo_harbor/__init__.py)
 > *photo-harbor: a self-hosted photo server that an iPhone feeds through Apple Shortcuts.*
 
-**Size**: `3` lines (`116` bytes)
+**Size**: `3` lines
 
 ---
 
 ### [`photo_harbor/__main__.py`](photo_harbor/__main__.py)
 > *Command line: ``python -m photo_harbor serve | panel | key | profiles | import | backup``.*
 
-**Size**: `148` lines (`6411` bytes)
+**Size**: `148` lines
 
 **Functions:**
 - `def _parser()`
@@ -60,7 +60,7 @@
 ### [`photo_harbor/accounts.py`](photo_harbor/accounts.py)
 > *Signing in with a name and a password: password hashes, sessions, and a brake on guessing.*
 
-**Size**: `161` lines (`6519` bytes)
+**Size**: `161` lines
 
 **Classes:**
 - `class Passwords`
@@ -92,7 +92,7 @@
 ### [`photo_harbor/activity_api.py`](photo_harbor/activity_api.py)
 > *Read-only recent journal events for the Activity view.*
 
-**Size**: `25` lines (`934` bytes)
+**Size**: `25` lines
 
 **Classes:**
 - `class ActivityApi`
@@ -104,7 +104,7 @@
 ### [`photo_harbor/albums.py`](photo_harbor/albums.py)
 > *Personal albums and favorites: named collections that never move or copy a file.*
 
-**Size**: `207` lines (`9693` bytes)
+**Size**: `207` lines
 
 **Classes:**
 - `class AlbumBook` - *Albums belong to one person; favorites are that person's own mark on a photo.*
@@ -131,7 +131,7 @@
 ### [`photo_harbor/albums_api.py`](photo_harbor/albums_api.py)
 > *Endpoints for personal albums and favorites; every write stays inside the caller's profile.*
 
-**Size**: `66` lines (`2932` bytes)
+**Size**: `66` lines
 
 **Classes:**
 - `class AlbumsApi`
@@ -150,7 +150,7 @@
 ### [`photo_harbor/app.py`](photo_harbor/app.py)
 > *Wires one library's storage, APIs and web page into a Router.*
 
-**Size**: `254` lines (`12628` bytes)
+**Size**: `255` lines
 
 **Classes:**
 - `class HarborApp` - *Owns the database connection; ``close`` releases it.*
@@ -173,7 +173,7 @@
 ### [`photo_harbor/archive.py`](photo_harbor/archive.py)
 > *Per-person archive: hide a photo from the timeline without moving or copying it.*
 
-**Size**: `34` lines (`1349` bytes)
+**Size**: `34` lines
 
 **Classes:**
 - `class ArchiveBook`
@@ -186,7 +186,7 @@
 ### [`photo_harbor/archive_api.py`](photo_harbor/archive_api.py)
 > *Endpoint for the per-person archive: hide or restore a validated batch.*
 
-**Size**: `23` lines (`952` bytes)
+**Size**: `23` lines
 
 **Classes:**
 - `class ArchiveApi`
@@ -198,7 +198,7 @@
 ### [`photo_harbor/atomic_file.py`](photo_harbor/atomic_file.py)
 > *Crash-safe file placement: temp file, fsync, atomic replace, directory fsync, and exclusive*
 
-**Size**: `84` lines (`2943` bytes)
+**Size**: `84` lines
 
 **Functions:**
 - `def write_atomic(path, data, keep_backup)` - *Replace ``path`` with ``data`` so a power cut leaves the old or the new file, never half.*
@@ -212,7 +212,7 @@
 ### [`photo_harbor/auth.py`](photo_harbor/auth.py)
 > *Who is asking: a phone's Shortcut presents its key; a browser signs in with a name and password.*
 
-**Size**: `105` lines (`5019` bytes)
+**Size**: `105` lines
 
 **Classes:**
 - `class KeyGuard`
@@ -233,7 +233,7 @@
 ### [`photo_harbor/autostart.py`](photo_harbor/autostart.py)
 > *Starting Harbor when the user signs in to Windows, through the per-user Run registry key.*
 
-**Size**: `72` lines (`2958` bytes)
+**Size**: `72` lines
 
 **Classes:**
 - `class WindowsRunKey` - *HKEY_CURRENT_USER's Run key: no administrator rights needed, and only this user is affected.*
@@ -253,7 +253,7 @@
 ### [`photo_harbor/backup.py`](photo_harbor/backup.py)
 > *A second copy of the library's originals on another drive, so one disk failure loses nothing.*
 
-**Size**: `187` lines (`6394` bytes)
+**Size**: `187` lines
 
 **Classes:**
 - `class BackupReport`
@@ -281,7 +281,7 @@
 ### [`photo_harbor/backup_api.py`](photo_harbor/backup_api.py)
 > *Owner-only view of the daily mirror: target, last attempt and result.*
 
-**Size**: `31` lines (`1111` bytes)
+**Size**: `31` lines
 
 **Classes:**
 - `class BackupApi`
@@ -293,7 +293,7 @@
 ### [`photo_harbor/body_readers.py`](photo_harbor/body_readers.py)
 > *Request-body readers that know when the body is used up, so a keep-alive connection is only*
 
-**Size**: `78` lines (`2569` bytes)
+**Size**: `78` lines
 
 **Classes:**
 - `class LengthReader` - *At most ``length`` bytes of a ``Content-Length`` body.*
@@ -313,7 +313,7 @@
 ### [`photo_harbor/catalog.py`](photo_harbor/catalog.py)
 > *The index of stored originals: one row per distinct file, keyed by SHA-256.*
 
-**Size**: `465` lines (`24425` bytes)
+**Size**: `479` lines
 
 **Classes:**
 - `class Catalog`
@@ -328,7 +328,7 @@
   - Method `.similar_status(profile, viewer)` - *How many visible photos are hashed, skipped, ungrouped or missing a hash.*
   - Method `.missing_hashes(profile, viewer, limit)` - *Visible photo hashes that have no perceptual-hash row yet, newest first.*
   - Method `.set_hash(sha256, dhash)` - *Cache one perceptual hash or the ``skip`` marker; groups wait for a rebuild.*
-  - Method `.rebuild_groups(radius)` - *Recompute cached radius groups from every valid hash; returns hash groups.*
+  - Method `.rebuild_groups(radius, cancel_event)` - *Recompute cached radius groups from every valid hash; returns hash groups.*
   - Method `.similar_groups(profile, viewer, limit)` - *Read-only cached groups of visible photos.*
   - Method `.outline(profile, viewer)` - *Months and video count, for one profile or (None) everyone, plus the viewer's*
   - Method `.stats(profile)`
@@ -347,7 +347,7 @@
 ### [`photo_harbor/config.py`](photo_harbor/config.py)
 > *The library's settings file: format version and the upload key the phone presents.*
 
-**Size**: `69` lines (`2525` bytes)
+**Size**: `69` lines
 
 **Classes:**
 - `class Settings`
@@ -364,7 +364,7 @@
 ### [`photo_harbor/control_panel.py`](photo_harbor/control_panel.py)
 > *The Harbor window: Start/Stop the server, open the photo browser, manage people, import folders.*
 
-**Size**: `569` lines (`27260` bytes)
+**Size**: `569` lines
 
 **Classes:**
 - `class ControlPanel` - *Builds the window; background work reports back through ``_inbox`` on the Tk thread.*
@@ -408,7 +408,7 @@
 ### [`photo_harbor/copies.py`](photo_harbor/copies.py)
 > *Whose folder holds which photo. One file can sit in several people's folders (hard links).*
 
-**Size**: `75` lines (`3834` bytes)
+**Size**: `75` lines
 
 **Classes:**
 - `class CopyIndex`
@@ -424,7 +424,7 @@
 ### [`photo_harbor/database.py`](photo_harbor/database.py)
 > *The SQLite file behind the catalog, people, copies, sign-ins, journal and import list.*
 
-**Size**: `334` lines (`11820` bytes)
+**Size**: `334` lines
 
 **Classes:**
 - `class Database` - *One shared connection; every statement runs under ``lock`` so server threads take turns.*
@@ -439,7 +439,7 @@
 ### [`photo_harbor/details.py`](photo_harbor/details.py)
 > *File and camera facts for one original, read on demand without touching the catalog.*
 
-**Size**: `133` lines (`4122` bytes)
+**Size**: `133` lines
 
 **Functions:**
 - `def _text(value)`
@@ -456,7 +456,7 @@
 ### [`photo_harbor/downloads.py`](photo_harbor/downloads.py)
 > *One-off ZIP archives for a selection or album, with expiring one-time tokens.*
 
-**Size**: `138` lines (`5675` bytes)
+**Size**: `138` lines
 
 **Classes:**
 - `class Downloads` - *Builds stored ZIPs in the library's state directory; tokens live in memory.*
@@ -475,7 +475,7 @@
 ### [`photo_harbor/downloads_api.py`](photo_harbor/downloads_api.py)
 > *Prepare one ZIP for a selection or album, then serve it once through a short token.*
 
-**Size**: `61` lines (`2860` bytes)
+**Size**: `61` lines
 
 **Classes:**
 - `class DownloadsApi`
@@ -488,7 +488,7 @@
 ### [`photo_harbor/errors.py`](photo_harbor/errors.py)
 > *The one error type photo-harbor raises for problems a person can fix.*
 
-**Size**: `18` lines (`629` bytes)
+**Size**: `18` lines
 
 **Classes:**
 - `class HarborError` - *A failure with a cause and a remedy, mapped to an HTTP status when served.*
@@ -501,7 +501,7 @@
 ### [`photo_harbor/exif_dates.py`](photo_harbor/exif_dates.py)
 > *The capture time stored inside a photo, for uploads that arrive without one (browser uploads).*
 
-**Size**: `27` lines (`974` bytes)
+**Size**: `27` lines
 
 **Functions:**
 - `def read_taken(path)` - *``YYYY-MM-DDTHH:MM:SS`` from EXIF DateTimeOriginal, or None without Pillow or a date.*
@@ -511,7 +511,7 @@
 ### [`photo_harbor/folders_api.py`](photo_harbor/folders_api.py)
 > *Read-only folder tree from the per-person year/month library layout.*
 
-**Size**: `30` lines (`1139` bytes)
+**Size**: `30` lines
 
 **Classes:**
 - `class FoldersApi`
@@ -523,7 +523,7 @@
 ### [`photo_harbor/geo.py`](photo_harbor/geo.py)
 > *The camera's GPS point, read once at ingest for the Places rail.*
 
-**Size**: `60` lines (`1905` bytes)
+**Size**: `60` lines
 
 **Functions:**
 - `def _number(value)`
@@ -536,7 +536,7 @@
 ### [`photo_harbor/http_server.py`](photo_harbor/http_server.py)
 > *The socket side: turns HTTP into a Request, runs the matched endpoint and sends its Reply.*
 
-**Size**: `197` lines (`8964` bytes)
+**Size**: `197` lines
 
 **Classes:**
 - `class HarborHandler` - *Built per connection by ThreadingHTTPServer; ``router`` and ``guard`` come from the server.*
@@ -563,7 +563,7 @@
 ### [`photo_harbor/importer.py`](photo_harbor/importer.py)
 > *Bringing photos already on the PC's disk into a profile, without touching the source folder.*
 
-**Size**: `112` lines (`4607` bytes)
+**Size**: `112` lines
 
 **Classes:**
 - `class ImportReport`
@@ -583,7 +583,7 @@
 ### [`photo_harbor/journal.py`](photo_harbor/journal.py)
 > *What the phone did and when: uploads, finished syncs and photos the PC lacked at cleanup.*
 
-**Size**: `118` lines (`5667` bytes)
+**Size**: `118` lines
 
 **Classes:**
 - `class SyncJournal`
@@ -602,7 +602,7 @@
 ### [`photo_harbor/layout.py`](photo_harbor/layout.py)
 > *The library as people see it in File Explorer: one folder per person, a year folder, a month*
 
-**Size**: `152` lines (`6636` bytes)
+**Size**: `152` lines
 
 **Classes:**
 - `class LibraryLayout`
@@ -622,7 +622,7 @@
 ### [`photo_harbor/library_api.py`](photo_harbor/library_api.py)
 > *The endpoints the gallery reads: status, the photo list, originals and previews.*
 
-**Size**: `297` lines (`14819` bytes)
+**Size**: `297` lines
 
 **Classes:**
 - `class LibraryApi`
@@ -653,7 +653,7 @@
 ### [`photo_harbor/messages.py`](photo_harbor/messages.py)
 > *Transport-free request and reply values, so the API can be tested without sockets.*
 
-**Size**: `115` lines (`4079` bytes)
+**Size**: `115` lines
 
 **Classes:**
 - `class Request`
@@ -675,7 +675,7 @@
 ### [`photo_harbor/naming.py`](photo_harbor/naming.py)
 > *Where an original lands on disk: <Person>/<YYYY>/<YYYY-MM>/<safe file name>.*
 
-**Size**: `63` lines (`2267` bytes)
+**Size**: `63` lines
 
 **Functions:**
 - `def safe_name(original)` - *A Windows-safe base name; a name that sanitises to nothing becomes ``photo``.*
@@ -689,7 +689,7 @@
 ### [`photo_harbor/phash.py`](photo_harbor/phash.py)
 > *A small perceptual difference hash for the read-only Similar review.*
 
-**Size**: `114` lines (`3830` bytes)
+**Size**: `114` lines
 
 **Functions:**
 - `def hash_pixels(pixels)` - *A 64-bit difference hash as 16 hex digits, or None for the wrong pixel count.*
@@ -704,7 +704,7 @@
 ### [`photo_harbor/pillow_support.py`](photo_harbor/pillow_support.py)
 > *Optional Pillow loading, with HEIC support when pillow-heif is installed.*
 
-**Size**: `24` lines (`715` bytes)
+**Size**: `24` lines
 
 **Functions:**
 - `def load_image()` - *Pillow's ``Image`` module, or None when Pillow is not installed.*
@@ -715,7 +715,7 @@
 ### [`photo_harbor/profiles.py`](photo_harbor/profiles.py)
 > *The people a library belongs to: a name, an id, a folder in the library and a Shortcut key.*
 
-**Size**: `136` lines (`6354` bytes)
+**Size**: `136` lines
 
 **Classes:**
 - `class ProfileBook`
@@ -738,7 +738,7 @@
 ### [`photo_harbor/profiles_api.py`](photo_harbor/profiles_api.py)
 > *Listing people and, for the library owner, adding, renaming and re-keying them.*
 
-**Size**: `88` lines (`4120` bytes)
+**Size**: `88` lines
 
 **Classes:**
 - `class ProfilesApi`
@@ -755,7 +755,7 @@
 ### [`photo_harbor/records.py`](photo_harbor/records.py)
 > *Immutable values passed between the store, the catalog and the web layer.*
 
-**Size**: `207` lines (`5166` bytes)
+**Size**: `207` lines
 
 **Classes:**
 - `class PhotoRecord` - *One stored original, identified by the SHA-256 of its bytes.*
@@ -782,7 +782,7 @@
 ### [`photo_harbor/router.py`](photo_harbor/router.py)
 > *Maps a method and path to an endpoint; a path ending in ``/`` passes the rest as a parameter.*
 
-**Size**: `36` lines (`1381` bytes)
+**Size**: `36` lines
 
 **Classes:**
 - `class Route`
@@ -797,7 +797,7 @@
 ### [`photo_harbor/runner.py`](photo_harbor/runner.py)
 > *Starts and stops one server in the background, for the command line and the Harbor window.*
 
-**Size**: `108` lines (`4294` bytes)
+**Size**: `108` lines
 
 **Classes:**
 - `class RunningServer`
@@ -814,7 +814,7 @@
 ### [`photo_harbor/scan.py`](photo_harbor/scan.py)
 > *Keeping the catalog in step with the folders, and checking that every file is still intact.*
 
-**Size**: `244` lines (`10429` bytes)
+**Size**: `244` lines
 
 **Classes:**
 - `class ScanReport`
@@ -843,7 +843,7 @@
 ### [`photo_harbor/selection.py`](photo_harbor/selection.py)
 > *Validate the photos a bulk request names, so a batch is all or nothing.*
 
-**Size**: `63` lines (`2889` bytes)
+**Size**: `63` lines
 
 **Functions:**
 - `def named(body, limit)` - *The hashes in ``sha256`` or ``sha256s``, de-duplicated and bounded.*
@@ -855,7 +855,7 @@
 ### [`photo_harbor/setup_api.py`](photo_harbor/setup_api.py)
 > *What the setup page shows: the address and key to type into the iPhone Shortcut.*
 
-**Size**: `52` lines (`2159` bytes)
+**Size**: `52` lines
 
 **Classes:**
 - `class SetupApi` - *The address and this PC's startup setting; each person's key comes from /api/profiles.*
@@ -871,7 +871,7 @@
 ### [`photo_harbor/sidecar.py`](photo_harbor/sidecar.py)
 > *Read-only JSON and XMP sidecars for selected photos; originals are never touched.*
 
-**Size**: `139` lines (`5237` bytes)
+**Size**: `139` lines
 
 **Classes:**
 - `class SidecarApi`
@@ -891,7 +891,7 @@
 ### [`photo_harbor/similar_api.py`](photo_harbor/similar_api.py)
 > *Read-only Similar review: perceptual hashes, no automatic deletion.*
 
-**Size**: `71` lines (`3017` bytes)
+**Size**: `76` lines
 
 **Classes:**
 - `class SimilarApi`
@@ -901,13 +901,14 @@
   - Method `.listing(request)`
   - Method `.build(request)` - *Start the background group rebuild; the caller polls the listing.*
   - Method `.scan(request)`
+  - Method `.cancel(request)` - *Signal the current rebuild to stop.*
 
 ---
 
 ### [`photo_harbor/similar_builder.py`](photo_harbor/similar_builder.py)
 > *One background rebuild of the cached Similar groups.*
 
-**Size**: `38` lines (`1268` bytes)
+**Size**: `48` lines
 
 **Classes:**
 - `class SimilarBuilder`
@@ -915,6 +916,7 @@
   - Method `.start()` - *Start a rebuild unless one is already running; True when this call started it.*
   - Method `.running()`
   - Method `.error()`
+  - Method `.cancel()` - *Signal the current rebuild to stop; True when there was a running build.*
   - Method `._run()`
 
 ---
@@ -922,7 +924,7 @@
 ### [`photo_harbor/store.py`](photo_harbor/store.py)
 > *Receives originals, proves their bytes against the phone's hash, and re-proves them on request.*
 
-**Size**: `363` lines (`16855` bytes)
+**Size**: `363` lines
 
 **Classes:**
 - `class PhotoStore`
@@ -952,7 +954,7 @@
 ### [`photo_harbor/sync_api.py`](photo_harbor/sync_api.py)
 > *The endpoints the iPhone Shortcut calls: start, upload, done, and the cleanup's "has" check.*
 
-**Size**: `122` lines (`5977` bytes)
+**Size**: `122` lines
 
 **Classes:**
 - `class SyncApi`
@@ -972,7 +974,7 @@
 ### [`photo_harbor/tags.py`](photo_harbor/tags.py)
 > *Personal tags: named marks on photos that never move or copy a file.*
 
-**Size**: `161` lines (`6971` bytes)
+**Size**: `161` lines
 
 **Classes:**
 - `class TagBook` - *Tags belong to one person; a tag marks a photo without touching its folder.*
@@ -997,7 +999,7 @@
 ### [`photo_harbor/tags_api.py`](photo_harbor/tags_api.py)
 > *Endpoints for personal tags; every write stays inside the caller's profile.*
 
-**Size**: `74` lines (`2973` bytes)
+**Size**: `74` lines
 
 **Classes:**
 - `class TagApi`
@@ -1016,7 +1018,7 @@
 ### [`photo_harbor/thumbs.py`](photo_harbor/thumbs.py)
 > *Small JPEG previews, made only when the optional Pillow (and pillow-heif for HEIC) is installed.*
 
-**Size**: `125` lines (`4757` bytes)
+**Size**: `125` lines
 
 **Classes:**
 - `class Thumbnailer`
@@ -1037,7 +1039,7 @@
 ### [`photo_harbor/trash.py`](photo_harbor/trash.py)
 > *A per-person trash: move a copy aside, restore it through the normal ingest, or delete it.*
 
-**Size**: `135` lines (`6070` bytes)
+**Size**: `135` lines
 
 **Classes:**
 - `class TrashBook`
@@ -1055,7 +1057,7 @@
 ### [`photo_harbor/trash_api.py`](photo_harbor/trash_api.py)
 > *Endpoints for the per-person trash: list, move, restore, delete and empty.*
 
-**Size**: `52` lines (`2507` bytes)
+**Size**: `52` lines
 
 **Classes:**
 - `class TrashApi`
@@ -1071,14 +1073,14 @@
 ---
 
 ### [`tests/__init__.py`](tests/__init__.py)
-**Size**: `0` lines (`0` bytes)
+**Size**: `0` lines
 
 ---
 
 ### [`tests/library_fixture.py`](tests/library_fixture.py)
 > *A throwaway library for tests: temp folder, database, catalog, journal and store.*
 
-**Size**: `40` lines (`1567` bytes)
+**Size**: `40` lines
 
 **Classes:**
 - `class Library`
@@ -1091,7 +1093,7 @@
 ---
 
 ### [`tests/test_activity.py`](tests/test_activity.py)
-**Size**: `26` lines (`1187` bytes)
+**Size**: `26` lines
 
 **Classes:**
 - `class JournalRecentTest`
@@ -1102,7 +1104,7 @@
 ---
 
 ### [`tests/test_albums.py`](tests/test_albums.py)
-**Size**: `162` lines (`8601` bytes)
+**Size**: `162` lines
 
 **Classes:**
 - `class AlbumBookTest`
@@ -1124,7 +1126,7 @@
 ---
 
 ### [`tests/test_archive.py`](tests/test_archive.py)
-**Size**: `88` lines (`4804` bytes)
+**Size**: `88` lines
 
 **Classes:**
 - `class ArchiveBookTest`
@@ -1140,7 +1142,7 @@
 ---
 
 ### [`tests/test_cameras.py`](tests/test_cameras.py)
-**Size**: `103` lines (`3783` bytes)
+**Size**: `103` lines
 
 **Classes:**
 - `class _Exif`
@@ -1169,7 +1171,7 @@
 ---
 
 ### [`tests/test_dates.py`](tests/test_dates.py)
-**Size**: `39` lines (`1945` bytes)
+**Size**: `39` lines
 
 **Classes:**
 - `class DateFilterTest`
@@ -1183,7 +1185,7 @@
 ---
 
 ### [`tests/test_details.py`](tests/test_details.py)
-**Size**: `62` lines (`2558` bytes)
+**Size**: `62` lines
 
 **Classes:**
 - `class DetailsTest`
@@ -1198,7 +1200,7 @@
 ---
 
 ### [`tests/test_downloads.py`](tests/test_downloads.py)
-**Size**: `149` lines (`6923` bytes)
+**Size**: `149` lines
 
 **Classes:**
 - `class DownloadsTest`
@@ -1220,7 +1222,7 @@
 ---
 
 ### [`tests/test_folder_view.py`](tests/test_folder_view.py)
-**Size**: `44` lines (`2174` bytes)
+**Size**: `44` lines
 
 **Classes:**
 - `class FoldersApiTest`
@@ -1235,7 +1237,7 @@
 ### [`tests/test_folders.py`](tests/test_folders.py)
 > *The library as people see it in File Explorer, and Harbor keeping up with changes made there.*
 
-**Size**: `225` lines (`10799` bytes)
+**Size**: `225` lines
 
 **Classes:**
 - `class _NoPreviews`
@@ -1267,7 +1269,7 @@
 ---
 
 ### [`tests/test_hashes.py`](tests/test_hashes.py)
-**Size**: `45` lines (`2167` bytes)
+**Size**: `45` lines
 
 **Classes:**
 - `class HashSelectionTest`
@@ -1283,7 +1285,7 @@
 ### [`tests/test_http.py`](tests/test_http.py)
 > *The server over a real socket on 127.0.0.1, as the Shortcut and the gallery use it.*
 
-**Size**: `1332` lines (`74540` bytes)
+**Size**: `1332` lines
 
 **Classes:**
 - `class _NoPreviews`
@@ -1380,7 +1382,7 @@
 ---
 
 ### [`tests/test_lenses.py`](tests/test_lenses.py)
-**Size**: `40` lines (`1865` bytes)
+**Size**: `40` lines
 
 **Classes:**
 - `class LensFilterTest`
@@ -1395,7 +1397,7 @@
 ### [`tests/test_messages.py`](tests/test_messages.py)
 > *Unit tests for photo_harbor.messages: request/reply/range parsing.*
 
-**Size**: `180` lines (`6355` bytes)
+**Size**: `180` lines
 
 **Classes:**
 - `class RequestTest`
@@ -1442,7 +1444,7 @@
 ### [`tests/test_naming.py`](tests/test_naming.py)
 > *Unit tests for photo_harbor.naming: pure name/date/path logic.*
 
-**Size**: `158` lines (`6276` bytes)
+**Size**: `158` lines
 
 **Classes:**
 - `class SafeNameTest`
@@ -1484,7 +1486,7 @@
 ---
 
 ### [`tests/test_parts.py`](tests/test_parts.py)
-**Size**: `1013` lines (`48419` bytes)
+**Size**: `1013` lines
 
 **Classes:**
 - `class RangeTest`
@@ -1604,7 +1606,7 @@
 ---
 
 ### [`tests/test_places.py`](tests/test_places.py)
-**Size**: `113` lines (`4590` bytes)
+**Size**: `113` lines
 
 **Classes:**
 - `class _Exif`
@@ -1633,7 +1635,7 @@
 ---
 
 ### [`tests/test_profiles.py`](tests/test_profiles.py)
-**Size**: `173` lines (`8753` bytes)
+**Size**: `173` lines
 
 **Classes:**
 - `class ProfileBookTest`
@@ -1661,7 +1663,7 @@
 ### [`tests/test_records.py`](tests/test_records.py)
 > *Unit tests for photo_harbor.records: immutable value objects.*
 
-**Size**: `200` lines (`6457` bytes)
+**Size**: `200` lines
 
 **Classes:**
 - `class PhotoRecordTest`
@@ -1697,7 +1699,7 @@
 ### [`tests/test_runner.py`](tests/test_runner.py)
 > *The background server the Harbor window and `serve` use, and the window's saved settings.*
 
-**Size**: `108` lines (`4719` bytes)
+**Size**: `108` lines
 
 **Classes:**
 - `class RunnerTest`
@@ -1717,7 +1719,7 @@
 ### [`tests/test_scale.py`](tests/test_scale.py)
 > *Starting with Windows, and the pieces that keep large libraries fast.*
 
-**Size**: `176` lines (`6349` bytes)
+**Size**: `176` lines
 
 **Classes:**
 - `class _FakeRunKey`
@@ -1749,7 +1751,7 @@
 ---
 
 ### [`tests/test_search.py`](tests/test_search.py)
-**Size**: `35` lines (`1570` bytes)
+**Size**: `35` lines
 
 **Classes:**
 - `class SearchTest`
@@ -1763,7 +1765,7 @@
 ---
 
 ### [`tests/test_sidecar.py`](tests/test_sidecar.py)
-**Size**: `75` lines (`3508` bytes)
+**Size**: `75` lines
 
 **Classes:**
 - `class SidecarTest`
@@ -1779,7 +1781,7 @@
 ---
 
 ### [`tests/test_similar.py`](tests/test_similar.py)
-**Size**: `174` lines (`8731` bytes)
+**Size**: `218` lines
 
 **Classes:**
 - `class HashTest`
@@ -1791,11 +1793,13 @@
   - Method `.test_existing_hashes_are_grouped_by_a_rebuild()`
   - Method `.test_archiving_removes_a_photo_from_the_review()`
   - Method `.test_another_person_sees_only_their_copies()`
+  - Method `.test_rebuild_groups_can_be_cancelled()`
 - `class SimilarApiTest`
   - Method `.setUp()`
   - Method `._request(method, path, body)`
   - Method `.test_scan_indexes_visible_photos_and_listing_groups_them()`
   - Method `.test_build_endpoint_starts_the_background_worker()`
+  - Method `.test_cancel_endpoint_signals_the_background_worker()`
   - Method `.test_unreadable_files_are_skipped_once()`
 - `class SimilarMigrationTest`
   - Method `.test_a_format_11_catalog_gains_the_hash_cache()`
@@ -1804,7 +1808,7 @@
 ---
 
 ### [`tests/test_sort.py`](tests/test_sort.py)
-**Size**: `51` lines (`2523` bytes)
+**Size**: `51` lines
 
 **Classes:**
 - `class SortOrderTest`
@@ -1819,7 +1823,7 @@
 ---
 
 ### [`tests/test_storage.py`](tests/test_storage.py)
-**Size**: `36` lines (`1898` bytes)
+**Size**: `36` lines
 
 **Classes:**
 - `class StorageReportTest`
@@ -1830,7 +1834,7 @@
 ---
 
 ### [`tests/test_store.py`](tests/test_store.py)
-**Size**: `250` lines (`11136` bytes)
+**Size**: `250` lines
 
 **Classes:**
 - `class IngestTest`
@@ -1876,7 +1880,7 @@
 ---
 
 ### [`tests/test_tags.py`](tests/test_tags.py)
-**Size**: `99` lines (`5176` bytes)
+**Size**: `99` lines
 
 **Classes:**
 - `class TagBookTest`
@@ -1893,7 +1897,7 @@
 ---
 
 ### [`tests/test_trash.py`](tests/test_trash.py)
-**Size**: `111` lines (`5550` bytes)
+**Size**: `111` lines
 
 **Classes:**
 - `class TrashBookTest`

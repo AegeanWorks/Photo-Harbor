@@ -112,7 +112,7 @@
             "tests/test_profiles.py",
             "tests/test_runner.py"
           ],
-          "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-1-8-df65a88b10c9.md",
+          "packet": ".aikit/reforge.reviews/stage-run-1-8-df65a88b10c9.md",
           "redacted": 0,
           "reason": "the answer held no findings",
           "coverage": {
@@ -155,7 +155,7 @@
               ".aikit/project.json",
               "README.md"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-1-1-75dde7f33c5c.md",
+            "packet": ".aikit/reforge.reviews/stage-run-1-1-75dde7f33c5c.md",
             "redacted": 0,
             "reason": "the answer held no findings",
             "coverage": {
@@ -204,7 +204,7 @@
               ".aikit/media.json",
               "README.md"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-1-2-d2d21518c3a0.md",
+            "packet": ".aikit/reforge.reviews/stage-run-1-2-d2d21518c3a0.md",
             "redacted": 0,
             "reason": "the answer held no findings",
             "coverage": {
@@ -261,7 +261,7 @@
               ".aikit/media.json",
               "README.md"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-1-3-1411c9569f0a.md",
+            "packet": ".aikit/reforge.reviews/stage-run-1-3-1411c9569f0a.md",
             "redacted": 0,
             "reason": "the answer held no findings",
             "coverage": {
@@ -329,7 +329,7 @@
               "assets/logo.svg",
               "assets/social-preview.svg"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-1-4-0b40870dfda2.md",
+            "packet": ".aikit/reforge.reviews/stage-run-1-4-0b40870dfda2.md",
             "redacted": 0,
             "reason": "the answer held no findings",
             "coverage": {
@@ -406,7 +406,7 @@
               "assets/logo.svg",
               "assets/social-preview.svg"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-1-5-83781ab81858.md",
+            "packet": ".aikit/reforge.reviews/stage-run-1-5-83781ab81858.md",
             "redacted": 0,
             "reason": "the answer held no findings",
             "coverage": {
@@ -584,7 +584,7 @@
           },
           "reviewed": 45,
           "review": {
-            "status": "reviewed",
+            "status": "partial",
             "rejected": [],
             "files": [
               ".aikit/codebase_map.md",
@@ -633,7 +633,7 @@
               "tests/test_scale.py",
               "tests/test_store.py"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-1-6-9400a41cc511.md",
+            "packet": ".aikit/reforge.reviews/stage-run-1-6-9400a41cc511.md",
             "redacted": 0,
             "reason": "",
             "coverage": {
@@ -727,7 +727,8 @@
                 "patch_old": "",
                 "patch_new": ""
               }
-            ]
+            ],
+            "migrated_from": "reviewed"
           },
           "skipped": [],
           "tests": {
@@ -870,7 +871,7 @@
               "tests/test_parts.py",
               "tests/test_store.py"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-1-7-425c1b60b7b8.md",
+            "packet": ".aikit/reforge.reviews/stage-run-1-7-425c1b60b7b8.md",
             "redacted": 0,
             "reason": "",
             "coverage": {
@@ -981,7 +982,7 @@
               "tests/test_profiles.py",
               "tests/test_runner.py"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-1-8-df65a88b10c9.md",
+            "packet": ".aikit/reforge.reviews/stage-run-1-8-df65a88b10c9.md",
             "redacted": 0,
             "reason": "the answer held no findings",
             "coverage": {
@@ -1304,7 +1305,7 @@
             "tests/test_scale.py",
             "tests/test_store.py"
           ],
-          "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-2-4-9400a41cc511.md",
+          "packet": ".aikit/reforge.reviews/stage-run-2-4-9400a41cc511.md",
           "redacted": 0,
           "reason": "the answer held no findings",
           "findings": []
@@ -1409,7 +1410,7 @@
               "tests/test_profiles.py",
               "tests/test_runner.py"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-2-1-4a89872c58e0.md",
+            "packet": ".aikit/reforge.reviews/stage-run-2-1-4a89872c58e0.md",
             "redacted": 0,
             "reason": "the answer held no findings",
             "findings": []
@@ -1500,7 +1501,7 @@
               "README.md",
               "REUSE.toml"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-2-2-6523eafe40c5.md",
+            "packet": ".aikit/reforge.reviews/stage-run-2-2-6523eafe40c5.md",
             "redacted": 0,
             "reason": "the answer held no findings",
             "findings": []
@@ -1697,7 +1698,7 @@
               "tests/test_storage.py",
               "tests/test_trash.py"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-2-3-4213a1cf6dc5.md",
+            "packet": ".aikit/reforge.reviews/stage-run-2-3-4213a1cf6dc5.md",
             "redacted": 0,
             "reason": "the answer held no findings",
             "findings": []
@@ -1934,7 +1935,7 @@
               "tests/test_scale.py",
               "tests/test_store.py"
             ],
-            "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-2-4-9400a41cc511.md",
+            "packet": ".aikit/reforge.reviews/stage-run-2-4-9400a41cc511.md",
             "redacted": 0,
             "reason": "the answer held no findings",
             "findings": []
@@ -2245,7 +2246,7 @@
         "tests/test_scale.py",
         "tests/test_store.py"
       ],
-      "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-2-4-9400a41cc511.md",
+      "packet": ".aikit/reforge.reviews/stage-run-2-4-9400a41cc511.md",
       "redacted": 0,
       "reason": "awaiting the reviewer's findings",
       "findings": []
@@ -2350,7 +2351,7 @@
           "tests/test_profiles.py",
           "tests/test_runner.py"
         ],
-        "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-2-1-4a89872c58e0.md",
+        "packet": ".aikit/reforge.reviews/stage-run-2-1-4a89872c58e0.md",
         "redacted": 0,
         "reason": "the answer held no findings",
         "findings": []
@@ -2441,7 +2442,7 @@
           "README.md",
           "REUSE.toml"
         ],
-        "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-2-2-6523eafe40c5.md",
+        "packet": ".aikit/reforge.reviews/stage-run-2-2-6523eafe40c5.md",
         "redacted": 0,
         "reason": "the answer held no findings",
         "findings": []
@@ -2638,7 +2639,7 @@
           "tests/test_storage.py",
           "tests/test_trash.py"
         ],
-        "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-2-3-4213a1cf6dc5.md",
+        "packet": ".aikit/reforge.reviews/stage-run-2-3-4213a1cf6dc5.md",
         "redacted": 0,
         "reason": "the answer held no findings",
         "findings": []
@@ -2875,7 +2876,7 @@
           "tests/test_scale.py",
           "tests/test_store.py"
         ],
-        "packet": "C:\\Users\\Yunus-Emre\\Desktop\\portable_agent_kit\\projects\\photo-harbor\\.aikit\\reforge.reviews\\stage-run-2-4-9400a41cc511.md",
+        "packet": ".aikit/reforge.reviews/stage-run-2-4-9400a41cc511.md",
         "redacted": 0,
         "reason": "awaiting the reviewer's findings",
         "findings": []
