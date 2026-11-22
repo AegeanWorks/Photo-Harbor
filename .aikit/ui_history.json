@@ -626,5 +626,51 @@
     "final_snapshot_entries": 0,
     "surface_digest": "460d4ae47f7e1025cf324ec4004f5802f879191769ce1ed056a449c872af583f",
     "baseline_digest": "bac6ad2d2eb8a758402b6bab3a6b36235f2f63cde1d5b38c487e0726fb40c910"
+  },
+  {
+    "schema": 1,
+    "surface": "app",
+    "mode": "visual",
+    "visual_change": true,
+    "changed_paths": [
+      ".aikit/codebase_map.md",
+      ".aikit/decisions.md",
+      "README.md",
+      "tests/test_ui_contract.py"
+    ],
+    "no_visual_reason": "",
+    "baseline_commit": "36baf3cceac175d8292a6e1eddd1a294609088cc",
+    "contract_hash": "e6a6ab9cc22aa075445290d1d2dae56b11c08c26e9a134df5fe0463aeef38e66",
+    "started_at": 1795382880.721088,
+    "finished_at": 1795383083.3894873,
+    "strikes": 1,
+    "reviewer": "opencode:hy4-flash-free",
+    "review": {
+      "reviewer": "opencode:hy4-flash-free",
+      "surface": "app",
+      "surface_digest": "460d4ae47f7e1025cf324ec4004f5802f879191769ce1ed056a449c872af583f",
+      "snapshot_digest": "",
+      "snapshot_entries": 0,
+      "visual": true,
+      "reviewed_at": 1795383083.38949,
+      "scoped_paths": [
+        ".aikit/codebase_map.md",
+        ".aikit/decisions.md",
+        "README.md",
+        "tests/test_ui_contract.py"
+      ],
+      "scoped_digest": "674d5c3eeaa132b0e2ec022b53a0805236314c6b72710f90ae7ded11af3c8abf"
+    },
+    "allowed_removals": [],
+    "allowed_tests": [
+      {
+        "path": "tests/test_ui_contract.py",
+        "reason": "new static contract test for API-to-UI wiring"
+      }
+    ],
+    "final_snapshot_digest": "",
+    "final_snapshot_entries": 0,
+    "surface_digest": "460d4ae47f7e1025cf324ec4004f5802f879191769ce1ed056a449c872af583f",
+    "baseline_digest": "460d4ae47f7e1025cf324ec4004f5802f879191769ce1ed056a449c872af583f"
   }
 ]
