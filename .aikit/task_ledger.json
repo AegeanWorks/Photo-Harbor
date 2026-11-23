@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "auth-header-fallthrough",
+    "task_id": "owner-key-session-revoke",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795451384.88214,
+    "updated_at": 1795451770.773536,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795458584.88214,
+    "lease_until": 1795458970.773536,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -16,70 +16,11 @@
         "path": "projects/photo-harbor"
       }
     ],
-    "completed_at": 1795451385.5756698,
-    "completed_head": "184d6acad567ef0e75a5c8808fff562379fc47d4",
-    "completed_tree": "44310dfc730da8e1b1f31f8d297d05f9a77c5af0"
+    "completed_at": 1795451774.2516024,
+    "completed_head": "c06f494d45b7868acca451f096f566ee24d452d2",
+    "completed_tree": "33e3ea7b29c6de8e109fc795be7cc22778699a02"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Cancel endpoint wired into Similar view, cooperative mid-scan cancel, write-lock race closed, cancelled state surfaced; 4 new tests, 419 pass, 4/4 gates, live UI reviewed",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "similar-cancel-complete",
-      "timestamp": 1795380323.3885229,
-      "timestamp_str": "2026-11-22 23:45:23",
-      "workspaces": [
-        {
-          "name": "photo-harbor",
-          "path": "projects/photo-harbor"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'similar-cancel-complete' completed successfully.",
-      "head": "8de7ab0d4cce8ec30d8ab472f18b84d7c96ce9d1",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "similar-cancel-complete",
-      "timestamp": 1795380469.985162,
-      "timestamp_str": "2026-11-22 23:47:49"
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/3] Plan: implement recorded client state-machine fixes C5, C9, C6",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "correct upload labels, accessible viewer controls, cancellable scan",
-        "mitigation": "extend static UI tests, verify gates",
-        "risks": "contract: UI labels; dependency: none; concurrency: scan abort; state: overlays",
-        "why": "state_machines.md records fix decisions for C5/C9/C6 that were never implemented"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "7d9385d5ca20b3bec007e20068dec26b9ec89e38faa17bad8ce03ad9de2b8f6c",
-      "status": "in_progress",
-      "task_id": "client-fixes-c5",
-      "timestamp": 1795381181.8399386,
-      "timestamp_str": "2026-11-22 23:59:41",
-      "workspaces": [
-        {
-          "name": "photo-harbor",
-          "path": "projects/photo-harbor"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -409,6 +350,65 @@
       "task_id": "auth-header-fallthrough",
       "timestamp": 1795451385.6737535,
       "timestamp_str": "2026-11-23 19:29:45"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/3] Plan: revoke owner sessions when the owner key changes",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "a suspected leaked owner key actually signs out existing browsers",
+        "mitigation": "detect the owner key change on startup and close owner sessions, add a regression test, verify 435+ tests and gates",
+        "risks": "contract: key rotation and session lifetime; dependency: none; concurrency: startup; state: sessions table",
+        "why": "rotating the owner key with key --new leaves every browser signed in for up to 365 days, while rotating a person's key closes their sessions"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "25ed951a6714d26b5bcbd5a4cc6e971f2bf3a3806862d2a607e5daeebb6f85d3",
+      "status": "in_progress",
+      "task_id": "owner-key-session-revoke",
+      "timestamp": 1795451512.3381257,
+      "timestamp_str": "2026-11-23 19:31:52",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Owner key change revokes owner sessions on startup; 3 new tests proven to fail without it; 438 tests, all four gates manually verified",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "owner-key-session-revoke",
+      "timestamp": 1795451770.773536,
+      "timestamp_str": "2026-11-23 19:36:10",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "agent": "opencode",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'owner-key-session-revoke' completed successfully.",
+      "head": "c06f494d45b7868acca451f096f566ee24d452d2",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "owner-key-session-revoke",
+      "timestamp": 1795451774.4271705,
+      "timestamp_str": "2026-11-23 19:36:14"
     }
   ]
 }
