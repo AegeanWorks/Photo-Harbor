@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "owner-key-session-revoke",
+    "task_id": "range-unsatisfiable-416",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795451770.773536,
+    "updated_at": 1795452392.657433,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795458970.773536,
+    "lease_until": 1795459592.657433,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -16,70 +16,11 @@
         "path": "projects/photo-harbor"
       }
     ],
-    "completed_at": 1795451774.2516024,
-    "completed_head": "c06f494d45b7868acca451f096f566ee24d452d2",
-    "completed_tree": "33e3ea7b29c6de8e109fc795be7cc22778699a02"
+    "completed_at": 1795452393.6560118,
+    "completed_head": "6373931a2a175126dea63640a4f053fb59485244",
+    "completed_tree": "9c9a186636c79dea1b6ff150eabe02714bcc89dd"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "C5/C9/C6 implemented; 3 new static UI tests; 422 tests pass, 4/4 gates; live-served JS verified",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "client-fixes-c5",
-      "timestamp": 1795381984.50485,
-      "timestamp_str": "2026-11-23 00:13:04",
-      "workspaces": [
-        {
-          "name": "photo-harbor",
-          "path": "projects/photo-harbor"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'client-fixes-c5' completed successfully.",
-      "head": "fdabf6fc97baad4385bd6069717e7228b1e3d35f",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "client-fixes-c5",
-      "timestamp": 1795382054.2673666,
-      "timestamp_str": "2026-11-23 00:14:14"
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/3] Plan: add a stdlib static test asserting user-triggered API calls have UI controls and listeners",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "catches unwired endpoints without adding a JS dependency; preserves the stdlib-only promise",
-        "mitigation": "classify calls by context, scope to user-triggered handlers first, verify 422+ tests and 4/4 gates",
-        "risks": "contract: test may flag background/polling calls; dependency: none; concurrency: none; state: none",
-        "why": "UI coverage is static string assertions; a dead cancel endpoint passed 415 tests because no test linked API calls to UI controls"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "603b872d5faab687cc4423b51f66029429c6c5db1e21539a16923d7c397a9516",
-      "status": "in_progress",
-      "task_id": "ui-contract-test",
-      "timestamp": 1795382162.1135805,
-      "timestamp_str": "2026-11-23 00:16:02",
-      "workspaces": [
-        {
-          "name": "photo-harbor",
-          "path": "projects/photo-harbor"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -409,6 +350,65 @@
       "task_id": "owner-key-session-revoke",
       "timestamp": 1795451774.4271705,
       "timestamp_str": "2026-11-23 19:36:14"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/3] Plan: return 416 for a syntactically valid but unsatisfiable Range",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "clients doing media seeking get the correct 416 and Content-Range",
+        "mitigation": "keep None for ignored/malformed ranges, add a distinct unsatisfiable result, emit 416 with bytes */size, add regression tests",
+        "risks": "contract: parse_range return shape and _send_file status; dependency: none; concurrency: none; state: none",
+        "why": "parse_range returns None for both malformed and out-of-range values, so _send_file serves the whole file with 200 for bytes=99999- and bytes=5-3"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "e56aaaf4914f51973cd71691d92f678b7d9f345f48bb2b6ffa5b94bf297fcf6d",
+      "status": "in_progress",
+      "task_id": "range-unsatisfiable-416",
+      "timestamp": 1795451976.859387,
+      "timestamp_str": "2026-11-23 19:39:36",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Unsatisfiable Range returns 416 with bytes */size; unit and live tests proven to fail with old 200; 440 tests, all gates manually verified",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "range-unsatisfiable-416",
+      "timestamp": 1795452392.657433,
+      "timestamp_str": "2026-11-23 19:46:32",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "agent": "opencode",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'range-unsatisfiable-416' completed successfully.",
+      "head": "6373931a2a175126dea63640a4f053fb59485244",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "range-unsatisfiable-416",
+      "timestamp": 1795452393.85345,
+      "timestamp_str": "2026-11-23 19:46:33"
     }
   ]
 }
