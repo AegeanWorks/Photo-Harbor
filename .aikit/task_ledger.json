@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "backup-temp-uniqueness",
+    "task_id": "config-recovery-safety",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795384506.2027688,
+    "updated_at": 1795450637.146313,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795391706.2027688,
+    "lease_until": 1795457837.146313,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -16,67 +16,22 @@
         "path": "projects/photo-harbor"
       }
     ],
-    "completed_at": 1795384682.3823009,
-    "completed_head": "02e151172cf9c29c226bfb73d75f6c13cf159b98",
-    "completed_tree": "cc5e49076d8fae2c9135d6f9ab48133cdd70fd56"
+    "completed_at": 1795450666.1981893,
+    "completed_head": "d7096230bdc08cbcfed4d028ee507b072da0e487",
+    "completed_tree": "48cb6dcc716dbaa331ca92e95b21c15b0afcf0f2"
   },
   "checkpoints": [
     {
-      "task_id": "implicit-state-machines",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "[2/4] Inventory, verification and implementation done: 19 machines recorded, 9 proposals verified against code, 8 implemented; 338 tests OK; 4/4 gates; each new test confirmed failing without its fix; checklists: passed; UI review next",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1794170462.8109624,
-      "timestamp_str": "2026-11-08 23:41:02",
-      "agent": "commandcode:vscode"
-    },
-    {
-      "task_id": "implicit-state-machines",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'implicit-state-machines' completed successfully.",
-      "status": "completed",
-      "timestamp": 1794170820.4318175,
-      "timestamp_str": "2026-11-08 23:47:00",
-      "agent": "commandcode:vscode"
-    },
-    {
-      "task_id": "hygiene-repair",
-      "phase": "phase 2",
-      "phase_num": 2,
-      "description": "[1/3] Plan: repair hygiene and knowledge-base gates on photo-harbor",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795377405.6365988,
-      "timestamp_str": "2026-11-22 22:56:45",
       "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "The last four commits were made without a task record; hygiene found 19 machine-specific paths and the codebase map was stale, so the project could not pass its gates",
-        "benefits": "All four project gates pass again; state is portable to another checkout; the delivery baseline is clean",
-        "risks": "contract: none (state files only); dependency: none; concurrency: state JSON rewrites; state: reforge review records",
-        "mitigation": "Use aikit.py fix (atomic writers with backups), verify all gates, commit explicit paths only"
-      },
-      "plan_digest": "9ae6aa7dcd16f2240529edb3539459f924dfcd92db7b8ab8ccbefb981a005b67",
-      "workspaces": [
-        {
-          "name": "photo-harbor",
-          "path": "projects/photo-harbor"
-        }
-      ]
-    },
-    {
-      "task_id": "hygiene-repair",
-      "phase": "phase 4",
-      "phase_num": 4,
+      "checklists": "passed",
       "description": "aikit.py fix made 19 reforge paths portable, seeded .gitattributes, regenerated the codebase map; UI evidence recorded; all 4 gates pass; 415 tests OK",
       "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
       "status": "in_progress",
+      "task_id": "hygiene-repair",
       "timestamp": 1795377588.9262178,
       "timestamp_str": "2026-11-22 22:59:48",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
       "workspaces": [
         {
           "name": "photo-harbor",
@@ -85,39 +40,39 @@
       ]
     },
     {
-      "task_id": "hygiene-repair",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'hygiene-repair' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795377847.5275254,
-      "timestamp_str": "2026-11-22 23:04:07",
       "agent": "opencode:hy4-flash-free",
-      "head": "1a1c5c212e8bf270a8e2024c8d4aa01b55a8b469",
       "delivery": {
+        "forced": false,
         "roots": [
           "."
-        ],
-        "forced": false
-      }
+        ]
+      },
+      "description": "Task 'hygiene-repair' completed successfully.",
+      "head": "1a1c5c212e8bf270a8e2024c8d4aa01b55a8b469",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "hygiene-repair",
+      "timestamp": 1795377847.5275254,
+      "timestamp_str": "2026-11-22 23:04:07"
     },
     {
-      "task_id": "similar-cancel-complete",
-      "phase": "phase 2",
-      "phase_num": 2,
+      "agent": "opencode:hy4-flash-free",
       "description": "[1/4] Plan: finish the Similar rebuild cancellation (UI wiring, cooperative cancel, race fix, real tests)",
       "files_affected": [],
+      "impact_assessment": {
+        "benefits": "Users can actually stop a long rebuild; no stale groups committed after cancel; the suite catches missing API/UI wiring",
+        "mitigation": "Keep the endpoint and response shape, re-check the event inside the write lock, add real-thread tests, verify 415+ tests and 4/4 gates",
+        "risks": "contract: cancel API response shape and Similar status; dependency: none (stdlib only); concurrency: background thread and shared SQLite; state: group cache consistency",
+        "why": "The cancel endpoint landed in e30d67e but has no UI path, does not stop the expensive union-find, has a commit race, and is only tested with fakes"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "f37b72f09ce35c1e5528a4e88d918070ee7d18cfcdc1d938c97db54e073f3746",
       "status": "in_progress",
+      "task_id": "similar-cancel-complete",
       "timestamp": 1795378549.102207,
       "timestamp_str": "2026-11-22 23:15:49",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "The cancel endpoint landed in e30d67e but has no UI path, does not stop the expensive union-find, has a commit race, and is only tested with fakes",
-        "benefits": "Users can actually stop a long rebuild; no stale groups committed after cancel; the suite catches missing API/UI wiring",
-        "risks": "contract: cancel API response shape and Similar status; dependency: none (stdlib only); concurrency: background thread and shared SQLite; state: group cache consistency",
-        "mitigation": "Keep the endpoint and response shape, re-check the event inside the write lock, add real-thread tests, verify 415+ tests and 4/4 gates"
-      },
-      "plan_digest": "f37b72f09ce35c1e5528a4e88d918070ee7d18cfcdc1d938c97db54e073f3746",
       "workspaces": [
         {
           "name": "photo-harbor",
@@ -126,16 +81,16 @@
       ]
     },
     {
-      "task_id": "similar-cancel-complete",
-      "phase": "phase 4",
-      "phase_num": 4,
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
       "description": "Cancel endpoint wired into Similar view, cooperative mid-scan cancel, write-lock race closed, cancelled state surfaced; 4 new tests, 419 pass, 4/4 gates, live UI reviewed",
       "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
       "status": "in_progress",
+      "task_id": "similar-cancel-complete",
       "timestamp": 1795380323.3885229,
       "timestamp_str": "2026-11-22 23:45:23",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
       "workspaces": [
         {
           "name": "photo-harbor",
@@ -144,39 +99,39 @@
       ]
     },
     {
-      "task_id": "similar-cancel-complete",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'similar-cancel-complete' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795380469.985162,
-      "timestamp_str": "2026-11-22 23:47:49",
       "agent": "opencode:hy4-flash-free",
-      "head": "8de7ab0d4cce8ec30d8ab472f18b84d7c96ce9d1",
       "delivery": {
+        "forced": false,
         "roots": [
           "."
-        ],
-        "forced": false
-      }
+        ]
+      },
+      "description": "Task 'similar-cancel-complete' completed successfully.",
+      "head": "8de7ab0d4cce8ec30d8ab472f18b84d7c96ce9d1",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "similar-cancel-complete",
+      "timestamp": 1795380469.985162,
+      "timestamp_str": "2026-11-22 23:47:49"
     },
     {
-      "task_id": "client-fixes-c5",
-      "phase": "phase 2",
-      "phase_num": 2,
+      "agent": "opencode:hy4-flash-free",
       "description": "[1/3] Plan: implement recorded client state-machine fixes C5, C9, C6",
       "files_affected": [],
+      "impact_assessment": {
+        "benefits": "correct upload labels, accessible viewer controls, cancellable scan",
+        "mitigation": "extend static UI tests, verify gates",
+        "risks": "contract: UI labels; dependency: none; concurrency: scan abort; state: overlays",
+        "why": "state_machines.md records fix decisions for C5/C9/C6 that were never implemented"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "7d9385d5ca20b3bec007e20068dec26b9ec89e38faa17bad8ce03ad9de2b8f6c",
       "status": "in_progress",
+      "task_id": "client-fixes-c5",
       "timestamp": 1795381181.8399386,
       "timestamp_str": "2026-11-22 23:59:41",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "state_machines.md records fix decisions for C5/C9/C6 that were never implemented",
-        "benefits": "correct upload labels, accessible viewer controls, cancellable scan",
-        "risks": "contract: UI labels; dependency: none; concurrency: scan abort; state: overlays",
-        "mitigation": "extend static UI tests, verify gates"
-      },
-      "plan_digest": "7d9385d5ca20b3bec007e20068dec26b9ec89e38faa17bad8ce03ad9de2b8f6c",
       "workspaces": [
         {
           "name": "photo-harbor",
@@ -185,16 +140,16 @@
       ]
     },
     {
-      "task_id": "client-fixes-c5",
-      "phase": "phase 4",
-      "phase_num": 4,
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
       "description": "C5/C9/C6 implemented; 3 new static UI tests; 422 tests pass, 4/4 gates; live-served JS verified",
       "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
       "status": "in_progress",
-      "timestamp": 1795381984.5048501,
+      "task_id": "client-fixes-c5",
+      "timestamp": 1795381984.50485,
       "timestamp_str": "2026-11-23 00:13:04",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
       "workspaces": [
         {
           "name": "photo-harbor",
@@ -203,39 +158,39 @@
       ]
     },
     {
-      "task_id": "client-fixes-c5",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'client-fixes-c5' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795382054.2673666,
-      "timestamp_str": "2026-11-23 00:14:14",
       "agent": "opencode:hy4-flash-free",
-      "head": "fdabf6fc97baad4385bd6069717e7228b1e3d35f",
       "delivery": {
+        "forced": false,
         "roots": [
           "."
-        ],
-        "forced": false
-      }
+        ]
+      },
+      "description": "Task 'client-fixes-c5' completed successfully.",
+      "head": "fdabf6fc97baad4385bd6069717e7228b1e3d35f",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "client-fixes-c5",
+      "timestamp": 1795382054.2673666,
+      "timestamp_str": "2026-11-23 00:14:14"
     },
     {
-      "task_id": "ui-contract-test",
-      "phase": "phase 2",
-      "phase_num": 2,
+      "agent": "opencode:hy4-flash-free",
       "description": "[1/3] Plan: add a stdlib static test asserting user-triggered API calls have UI controls and listeners",
       "files_affected": [],
+      "impact_assessment": {
+        "benefits": "catches unwired endpoints without adding a JS dependency; preserves the stdlib-only promise",
+        "mitigation": "classify calls by context, scope to user-triggered handlers first, verify 422+ tests and 4/4 gates",
+        "risks": "contract: test may flag background/polling calls; dependency: none; concurrency: none; state: none",
+        "why": "UI coverage is static string assertions; a dead cancel endpoint passed 415 tests because no test linked API calls to UI controls"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "603b872d5faab687cc4423b51f66029429c6c5db1e21539a16923d7c397a9516",
       "status": "in_progress",
+      "task_id": "ui-contract-test",
       "timestamp": 1795382162.1135805,
       "timestamp_str": "2026-11-23 00:16:02",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "UI coverage is static string assertions; a dead cancel endpoint passed 415 tests because no test linked API calls to UI controls",
-        "benefits": "catches unwired endpoints without adding a JS dependency; preserves the stdlib-only promise",
-        "risks": "contract: test may flag background/polling calls; dependency: none; concurrency: none; state: none",
-        "mitigation": "classify calls by context, scope to user-triggered handlers first, verify 422+ tests and 4/4 gates"
-      },
-      "plan_digest": "603b872d5faab687cc4423b51f66029429c6c5db1e21539a16923d7c397a9516",
       "workspaces": [
         {
           "name": "photo-harbor",
@@ -244,16 +199,16 @@
       ]
     },
     {
-      "task_id": "ui-contract-test",
-      "phase": "phase 4",
-      "phase_num": 4,
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
       "description": "stdlib UI contract test added; proven to catch an unwired endpoint; README tree and ADR-082 updated; 425 tests, 4/4 gates",
       "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
       "status": "in_progress",
+      "task_id": "ui-contract-test",
       "timestamp": 1795383011.1062362,
       "timestamp_str": "2026-11-23 00:30:11",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
       "workspaces": [
         {
           "name": "photo-harbor",
@@ -262,98 +217,39 @@
       ]
     },
     {
-      "task_id": "ui-contract-test",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'ui-contract-test' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795383208.9146767,
-      "timestamp_str": "2026-11-23 00:33:28",
       "agent": "opencode:hy4-flash-free",
-      "head": "061927c18d83eae546fa2fd1520dadda4c58d601",
       "delivery": {
+        "forced": false,
         "roots": [
           "."
-        ],
-        "forced": false
-      }
+        ]
+      },
+      "description": "Task 'ui-contract-test' completed successfully.",
+      "head": "061927c18d83eae546fa2fd1520dadda4c58d601",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "ui-contract-test",
+      "timestamp": 1795383208.914677,
+      "timestamp_str": "2026-11-23 00:33:28"
     },
     {
-      "task_id": "rebuild-generation-guard",
-      "phase": "phase 2",
-      "phase_num": 2,
+      "agent": "opencode:hy4-flash-free",
       "description": "[1/3] Plan: guard the Similar group-cache write against a concurrent hash-set change",
       "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795383339.4287436,
-      "timestamp_str": "2026-11-23 00:35:39",
-      "agent": "opencode:hy4-flash-free",
       "impact_assessment": {
-        "why": "rebuild_groups reads hashes, computes outside the lock, then writes; a concurrent scan can add a hash between phases, leaving that photo with no group until the next rebuild",
         "benefits": "no silently stale group cache after a concurrent scan; the lock contract is explicit and tested",
+        "mitigation": "capture a generation signature under the read lock, recheck under the write lock before the delete, skip with 0 when changed, and add a concurrency regression test",
         "risks": "contract: rebuild_groups return value and group cache; dependency: none; concurrency: SQLite shared connection under RLock; state: hash_groups table",
-        "mitigation": "capture a generation signature under the read lock, recheck under the write lock before the delete, skip with 0 when changed, and add a concurrency regression test"
+        "why": "rebuild_groups reads hashes, computes outside the lock, then writes; a concurrent scan can add a hash between phases, leaving that photo with no group until the next rebuild"
       },
-      "plan_digest": "02d6735b9b6c12cd4647b228c782cdcc00c72ffac0ea6efd5f1f80e22ed2df5f",
-      "workspaces": [
-        {
-          "name": "photo-harbor",
-          "path": "projects/photo-harbor"
-        }
-      ]
-    },
-    {
-      "task_id": "rebuild-generation-guard",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "Generation signature guards the group-cache write; concurrency test proven to fail without the guard; 426 tests pass, 4/4 gates",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795383692.239696,
-      "timestamp_str": "2026-11-23 00:41:32",
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "workspaces": [
-        {
-          "name": "photo-harbor",
-          "path": "projects/photo-harbor"
-        }
-      ]
-    },
-    {
-      "task_id": "rebuild-generation-guard",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'rebuild-generation-guard' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795383746.938491,
-      "timestamp_str": "2026-11-23 00:42:26",
-      "agent": "opencode:hy4-flash-free",
-      "head": "ee6020d9e7f877c2834f63fc1724ca7ff86c2d3a",
-      "delivery": {
-        "roots": [
-          "."
-        ],
-        "forced": false
-      }
-    },
-    {
-      "task_id": "backup-temp-uniqueness",
       "phase": "phase 2",
       "phase_num": 2,
-      "description": "[1/3] Plan: give each backup mirror copy its own temporary file",
-      "files_affected": [],
+      "plan_digest": "02d6735b9b6c12cd4647b228c782cdcc00c72ffac0ea6efd5f1f80e22ed2df5f",
       "status": "in_progress",
-      "timestamp": 1795384280.4356003,
-      "timestamp_str": "2026-11-23 00:51:20",
-      "agent": "opencode:hy4-flash-free",
-      "impact_assessment": {
-        "why": "mirror() uses a fixed .tmp_<name> path while the server's daily mirror and the CLI backup can run concurrently; both truncate the same temp and one replace can fail or promote a half-written file",
-        "benefits": "concurrent backups cannot corrupt the second copy; failures clean up their own temp",
-        "risks": "contract: backup target layout; dependency: stdlib only; concurrency: two processes; state: backup status",
-        "mitigation": "use a per-call unique temp name with pid and random suffix, clean in finally, add a concurrency-shaped regression test"
-      },
-      "plan_digest": "76265967398fb6ac77d31b8bce45b5a2a10e7e93b7b4c6b28578c9f93a11185c",
+      "task_id": "rebuild-generation-guard",
+      "timestamp": 1795383339.4287436,
+      "timestamp_str": "2026-11-23 00:35:39",
       "workspaces": [
         {
           "name": "photo-harbor",
@@ -362,16 +258,16 @@
       ]
     },
     {
-      "task_id": "backup-temp-uniqueness",
-      "phase": "phase 4",
-      "phase_num": 4,
-      "description": "Unique backup temp names; two-thread test proven to fail with the old shared name; 427 tests, 4/4 gates",
-      "files_affected": [],
-      "status": "in_progress",
-      "timestamp": 1795384506.2027688,
-      "timestamp_str": "2026-11-23 00:55:06",
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
+      "description": "Generation signature guards the group-cache write; concurrency test proven to fail without the guard; 426 tests pass, 4/4 gates",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "rebuild-generation-guard",
+      "timestamp": 1795383692.239696,
+      "timestamp_str": "2026-11-23 00:41:32",
       "workspaces": [
         {
           "name": "photo-harbor",
@@ -380,21 +276,139 @@
       ]
     },
     {
-      "task_id": "backup-temp-uniqueness",
-      "phase": "completed",
-      "phase_num": 5,
-      "description": "Task 'backup-temp-uniqueness' completed successfully.",
-      "status": "completed",
-      "timestamp": 1795384682.838274,
-      "timestamp_str": "2026-11-23 00:58:02",
-      "agent": "opencode",
-      "head": "02e151172cf9c29c226bfb73d75f6c13cf159b98",
+      "agent": "opencode:hy4-flash-free",
       "delivery": {
+        "forced": false,
         "roots": [
           "."
-        ],
-        "forced": false
-      }
+        ]
+      },
+      "description": "Task 'rebuild-generation-guard' completed successfully.",
+      "head": "ee6020d9e7f877c2834f63fc1724ca7ff86c2d3a",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "rebuild-generation-guard",
+      "timestamp": 1795383746.938491,
+      "timestamp_str": "2026-11-23 00:42:26"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/3] Plan: give each backup mirror copy its own temporary file",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "concurrent backups cannot corrupt the second copy; failures clean up their own temp",
+        "mitigation": "use a per-call unique temp name with pid and random suffix, clean in finally, add a concurrency-shaped regression test",
+        "risks": "contract: backup target layout; dependency: stdlib only; concurrency: two processes; state: backup status",
+        "why": "mirror() uses a fixed .tmp_<name> path while the server's daily mirror and the CLI backup can run concurrently; both truncate the same temp and one replace can fail or promote a half-written file"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "76265967398fb6ac77d31b8bce45b5a2a10e7e93b7b4c6b28578c9f93a11185c",
+      "status": "in_progress",
+      "task_id": "backup-temp-uniqueness",
+      "timestamp": 1795384280.4356005,
+      "timestamp_str": "2026-11-23 00:51:20",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Unique backup temp names; two-thread test proven to fail with the old shared name; 427 tests, 4/4 gates",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "backup-temp-uniqueness",
+      "timestamp": 1795384506.2027688,
+      "timestamp_str": "2026-11-23 00:55:06",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "agent": "opencode",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'backup-temp-uniqueness' completed successfully.",
+      "head": "02e151172cf9c29c226bfb73d75f6c13cf159b98",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "backup-temp-uniqueness",
+      "timestamp": 1795384682.838274,
+      "timestamp_str": "2026-11-23 00:58:02"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/3] Plan: make damaged config recovery atomic so a failed restore cannot rotate the key",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "recovering a damaged config is crash-safe; a transient write error cannot silently rotate the key",
+        "mitigation": "write recovered bytes via write_atomic before moving the damaged file aside, add tests for restore failure and crash ordering",
+        "risks": "contract: config file layout and key identity; dependency: stdlib only; concurrency: startup only; state: config.json/.bak/.corrupt",
+        "why": "load_or_create renames config.json to .corrupt before restoring from .bak; if the restore write fails, the next start generates a new key and orphans every phone and session"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "6c420422dcff15a2afeb169f51d0250166abbb2c40ed931a47b0e7c91befb822",
+      "status": "in_progress",
+      "task_id": "config-recovery-safety",
+      "timestamp": 1795449790.7953634,
+      "timestamp_str": "2026-11-23 19:03:10",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "Crash-safe config restore; 3 tests including failed-restore retry proven to fail with old ordering; 430 tests, all 4 gates verified manually",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "config-recovery-safety",
+      "timestamp": 1795450637.146313,
+      "timestamp_str": "2026-11-23 19:17:17",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "agent": "opencode",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'config-recovery-safety' completed successfully.",
+      "head": "d7096230bdc08cbcfed4d028ee507b072da0e487",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "config-recovery-safety",
+      "timestamp": 1795450666.300271,
+      "timestamp_str": "2026-11-23 19:17:46"
     }
   ]
 }
