@@ -1,13 +1,13 @@
 {
   "version": 1,
   "active_task": {
-    "task_id": "chunk-size-guard",
+    "task_id": "backup-daemon-guard",
     "last_phase": "phase 4",
     "active_phase": 5,
     "status": "completed",
-    "updated_at": 1795452856.2990026,
+    "updated_at": 1795453211.7401457,
     "owner": "opencode:hy4-flash-free",
-    "lease_until": 1795460056.2990026,
+    "lease_until": 1795460411.7401457,
     "started_by": "opencode:hy4-flash-free",
     "continuations": [],
     "workspaces": [
@@ -16,70 +16,11 @@
         "path": "projects/photo-harbor"
       }
     ],
-    "completed_at": 1795452857.0011063,
-    "completed_head": "d35b8ee8afc35a2270df4fe877f1067a944db146",
-    "completed_tree": "6e0375327a99b32a9444a970def13cd91d35309e"
+    "completed_at": 1795453212.7087939,
+    "completed_head": "604eb4dbedca9949538c27b3b440a1b0c2ec8c35",
+    "completed_tree": "04ec72306876332294a4446ee3768cf3e8b42eb2"
   },
   "checkpoints": [
-    {
-      "agent": "opencode:hy4-flash-free",
-      "checklists": "passed",
-      "description": "Generation signature guards the group-cache write; concurrency test proven to fail without the guard; 426 tests pass, 4/4 gates",
-      "files_affected": [],
-      "phase": "phase 4",
-      "phase_num": 4,
-      "status": "in_progress",
-      "task_id": "rebuild-generation-guard",
-      "timestamp": 1795383692.239696,
-      "timestamp_str": "2026-11-23 00:41:32",
-      "workspaces": [
-        {
-          "name": "photo-harbor",
-          "path": "projects/photo-harbor"
-        }
-      ]
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "delivery": {
-        "forced": false,
-        "roots": [
-          "."
-        ]
-      },
-      "description": "Task 'rebuild-generation-guard' completed successfully.",
-      "head": "ee6020d9e7f877c2834f63fc1724ca7ff86c2d3a",
-      "phase": "completed",
-      "phase_num": 5,
-      "status": "completed",
-      "task_id": "rebuild-generation-guard",
-      "timestamp": 1795383746.938491,
-      "timestamp_str": "2026-11-23 00:42:26"
-    },
-    {
-      "agent": "opencode:hy4-flash-free",
-      "description": "[1/3] Plan: give each backup mirror copy its own temporary file",
-      "files_affected": [],
-      "impact_assessment": {
-        "benefits": "concurrent backups cannot corrupt the second copy; failures clean up their own temp",
-        "mitigation": "use a per-call unique temp name with pid and random suffix, clean in finally, add a concurrency-shaped regression test",
-        "risks": "contract: backup target layout; dependency: stdlib only; concurrency: two processes; state: backup status",
-        "why": "mirror() uses a fixed .tmp_<name> path while the server's daily mirror and the CLI backup can run concurrently; both truncate the same temp and one replace can fail or promote a half-written file"
-      },
-      "phase": "phase 2",
-      "phase_num": 2,
-      "plan_digest": "76265967398fb6ac77d31b8bce45b5a2a10e7e93b7b4c6b28578c9f93a11185c",
-      "status": "in_progress",
-      "task_id": "backup-temp-uniqueness",
-      "timestamp": 1795384280.4356005,
-      "timestamp_str": "2026-11-23 00:51:20",
-      "workspaces": [
-        {
-          "name": "photo-harbor",
-          "path": "projects/photo-harbor"
-        }
-      ]
-    },
     {
       "agent": "opencode:hy4-flash-free",
       "checklists": "passed",
@@ -409,6 +350,65 @@
       "task_id": "chunk-size-guard",
       "timestamp": 1795452857.067412,
       "timestamp_str": "2026-11-23 19:54:17"
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "description": "[1/3] Plan: keep the daily backup daemon alive after an unexpected exception",
+      "files_affected": [],
+      "impact_assessment": {
+        "benefits": "the next daily tick still runs after a transient fault, and the status shows the error",
+        "mitigation": "wrap run_once in a broad except that records the error in _status, add an injected-exception regression test, verify 446+ tests and gates",
+        "risks": "contract: backup status fields; dependency: none; concurrency: daemon thread; state: BackupStatus.error",
+        "why": "DailyBackup._run calls run_once() without a catch-all; an unexpected exception kills the daemon permanently while /api/backup keeps showing the last success"
+      },
+      "phase": "phase 2",
+      "phase_num": 2,
+      "plan_digest": "f4ef6822e8dd00949398e3c8b77a235c1e1c5bfcb8b7a12937d20325d8a5829b",
+      "status": "in_progress",
+      "task_id": "backup-daemon-guard",
+      "timestamp": 1795452967.32394,
+      "timestamp_str": "2026-11-23 19:56:07",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "agent": "opencode:hy4-flash-free",
+      "checklists": "passed",
+      "description": "DailyBackup survives unexpected exceptions and records the error; regression test fails without the guard; 447 tests, all gates manually verified",
+      "files_affected": [],
+      "phase": "phase 4",
+      "phase_num": 4,
+      "status": "in_progress",
+      "task_id": "backup-daemon-guard",
+      "timestamp": 1795453211.7401457,
+      "timestamp_str": "2026-11-23 20:00:11",
+      "workspaces": [
+        {
+          "name": "photo-harbor",
+          "path": "projects/photo-harbor"
+        }
+      ]
+    },
+    {
+      "agent": "opencode",
+      "delivery": {
+        "forced": false,
+        "roots": [
+          "."
+        ]
+      },
+      "description": "Task 'backup-daemon-guard' completed successfully.",
+      "head": "604eb4dbedca9949538c27b3b440a1b0c2ec8c35",
+      "phase": "completed",
+      "phase_num": 5,
+      "status": "completed",
+      "task_id": "backup-daemon-guard",
+      "timestamp": 1795453212.7978415,
+      "timestamp_str": "2026-11-23 20:00:12"
     }
   ]
 }
