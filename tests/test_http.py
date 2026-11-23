@@ -184,6 +184,17 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(body, b"")
         self.assertEqual(response.getheader("Content-Length"), str(len(data)))
 
+    def test_unsatisfiable_range_returns_416_not_the_whole_file(self):
+        data = b"x" * 4096
+        self.upload(data, name="big.jpg")
+        digest = sha(data)
+        for header in ("bytes=99999-", "bytes=5-3"):
+            response, body = self.call("GET", f"/media/{digest}",
+                                       headers={"Range": header})
+            self.assertEqual(response.status, 416)
+            self.assertEqual(response.getheader("Content-Range"), f"bytes */{len(data)}")
+            self.assertEqual(body, b"")
+
     def test_a_full_sync_round(self):
         response, body = self.call("POST", "/api/sync/start", body={})
         start = json.loads(body)

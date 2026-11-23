@@ -13,6 +13,7 @@ from photo_harbor.messages import (
     error_reply,
     json_reply,
     parse_range,
+    range_unsatisfiable,
 )
 from photo_harbor.errors import HarborError
 from photo_harbor.records import Identity
@@ -178,3 +179,17 @@ class ParseRangeTest(unittest.TestCase):
 
     def test_zero_size(self):
         self.assertIsNone(parse_range("bytes=0-5", 0))
+
+
+class UnsatisfiableRangeTest(unittest.TestCase):
+    def test_only_well_formed_out_of_bounds_ranges_are_errors(self):
+        self.assertTrue(range_unsatisfiable("bytes=99999-", 100))
+        self.assertTrue(range_unsatisfiable("bytes=5-3", 100))
+        self.assertTrue(range_unsatisfiable("bytes=100-", 100))
+        self.assertFalse(range_unsatisfiable(None, 100))
+        self.assertFalse(range_unsatisfiable("", 100))
+        self.assertFalse(range_unsatisfiable("items=0-9", 100))
+        self.assertFalse(range_unsatisfiable("bytes=0-9,10-19", 100))
+        self.assertFalse(range_unsatisfiable("bytes=abc-def", 100))
+        self.assertFalse(range_unsatisfiable("bytes=-5", 100))
+        self.assertFalse(range_unsatisfiable("bytes=0-5", 0))

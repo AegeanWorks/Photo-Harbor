@@ -93,6 +93,28 @@ def json_reply(data, status: int = 200, headers: tuple = ()) -> Reply:
                  headers=NO_STORE + tuple(headers))
 
 
+def range_unsatisfiable(value: Optional[str], size: int) -> bool:
+    """Whether ``value`` is a well-formed single range that cannot be served.
+
+    ``None`` from :func:`parse_range` also covers a missing, malformed or
+    multi-range header, which HTTP says should be ignored and served in full.
+    Only a syntactically valid range whose first byte is past the end (or whose
+    start exceeds its end) is an error the client needs to hear about.
+    """
+    if not value or not value.startswith("bytes=") or "," in value or size == 0:
+        return False
+    first_text, _, last_text = value[6:].strip().partition("-")
+    try:
+        if first_text == "":
+            int(last_text)
+            return False  # suffix ranges clamp to the whole file
+        first = int(first_text)
+        last = min(int(last_text), size - 1) if last_text else size - 1
+    except ValueError:
+        return False
+    return first >= size or first > last
+
+
 def error_reply(error: HarborError) -> Reply:
     return json_reply(error.as_dict(), status=error.status)
 

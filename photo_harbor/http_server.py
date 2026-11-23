@@ -11,7 +11,7 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 from .auth import KeyGuard, is_home_network
 from .body_readers import ChunkedReader, LengthReader
 from .errors import HarborError
-from .messages import Reply, Request, error_reply, parse_range
+from .messages import Reply, Request, error_reply, parse_range, range_unsatisfiable
 from .router import Router
 
 COPY_CHUNK = 1 << 20
@@ -137,7 +137,15 @@ class HarborHandler(BaseHTTPRequestHandler):
     def _send_file(self, reply: Reply) -> None:
         try:
             size = reply.file.stat().st_size
-            span = parse_range(self.headers.get("Range"), size)
+            wanted = self.headers.get("Range")
+            span = parse_range(wanted, size)
+            if span is None and range_unsatisfiable(wanted, size):
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self._headers(reply, 0)
+                self.send_header("Accept-Ranges", "bytes")
+                self.end_headers()
+                return
             first, last = span if span else (0, size - 1)
             self.send_response(206 if span else 200)
             self._headers(reply, last - first + 1)

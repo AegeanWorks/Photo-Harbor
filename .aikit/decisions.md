@@ -1312,3 +1312,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: key --new rewrote config.json only; on the next start ProfileBook updated the DB key but left browsers signed in for up to a year, unlike a person's key change which closes that person's sessions
 - **Decision**: On startup, if the stored owner key differs from the configured one, delete all owner sessions before storing the new key; unchanged keys keep sessions and person key changes do not affect owner sessions
 - **Consequences**: a leaked-key rotation actually signs out existing owner browsers; three new tests cover rotation, unchanged key and person-key isolation
+
+### ADR-088: An unsatisfiable byte range returns 416 instead of the whole file
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: parse_range returned None for both ignored/malformed and out-of-range headers, so _send_file answered 200 with the entire file for bytes=99999- and bytes=5-3
+- **Decision**: Add a separate range_unsatisfiable classifier for syntactically valid single ranges whose start is past the end or beyond the requested end; _send_file answers 416 with Content-Range: bytes */size and no body, leaving malformed and multi-range headers ignored as HTTP requires
+- **Consequences**: media clients get a correct seek error; parse_range's existing contract and tests stay unchanged; unit and live HTTP regression tests fail when the 416 branch is removed

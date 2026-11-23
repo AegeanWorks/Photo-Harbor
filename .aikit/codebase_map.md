@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `87`
-- **Total Classes**: `191`
-- **Total Top-Level Functions**: `129`
-- **Total Class Methods**: `831`
-- **Total Source Lines**: `12892`
+- **Total Classes**: `192`
+- **Total Top-Level Functions**: `130`
+- **Total Class Methods**: `833`
+- **Total Source Lines**: `12948`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`87` module(s))
@@ -536,7 +536,7 @@
 ### [`photo_harbor/http_server.py`](photo_harbor/http_server.py)
 > *The socket side: turns HTTP into a Request, runs the matched endpoint and sends its Reply.*
 
-**Size**: `197` lines
+**Size**: `205` lines
 
 **Classes:**
 - `class HarborHandler` - *Built per connection by ThreadingHTTPServer; ``router`` and ``guard`` come from the server.*
@@ -653,7 +653,7 @@
 ### [`photo_harbor/messages.py`](photo_harbor/messages.py)
 > *Transport-free request and reply values, so the API can be tested without sockets.*
 
-**Size**: `115` lines
+**Size**: `137` lines
 
 **Classes:**
 - `class Request`
@@ -667,6 +667,7 @@
 **Functions:**
 - `def _read_body(body, limit)` - *Read up to ``limit`` bytes plus one, even when a chunked stream stops at every chunk.*
 - `def json_reply(data, status, headers)`
+- `def range_unsatisfiable(value, size)` - *Whether ``value`` is a well-formed single range that cannot be served.*
 - `def error_reply(error)`
 - `def parse_range(value, size)` - *``(first, last)`` for one satisfiable ``bytes=`` range, else None for the whole file.*
 
@@ -1306,7 +1307,7 @@
 ### [`tests/test_http.py`](tests/test_http.py)
 > *The server over a real socket on 127.0.0.1, as the Shortcut and the gallery use it.*
 
-**Size**: `1332` lines
+**Size**: `1343` lines
 
 **Classes:**
 - `class _NoPreviews`
@@ -1326,6 +1327,7 @@
   - Method `.test_head_on_an_original_sends_no_body_bytes()`
   - Method `.test_head_reports_the_same_headers_as_get_without_a_body()`
   - Method `.test_head_on_an_original_sends_headers_without_reading_the_file()`
+  - Method `.test_unsatisfiable_range_returns_416_not_the_whole_file()`
   - Method `.test_a_full_sync_round()`
   - Method `.test_has_answers_yes_only_for_verified_photos()`
   - Method `.test_a_mismatched_hash_is_rejected_and_counted()`
@@ -1418,7 +1420,7 @@
 ### [`tests/test_messages.py`](tests/test_messages.py)
 > *Unit tests for photo_harbor.messages: request/reply/range parsing.*
 
-**Size**: `180` lines
+**Size**: `195` lines
 
 **Classes:**
 - `class RequestTest`
@@ -1459,6 +1461,8 @@
   - Method `.test_first_exceeds_last()`
   - Method `.test_negative_first()`
   - Method `.test_zero_size()`
+- `class UnsatisfiableRangeTest`
+  - Method `.test_only_well_formed_out_of_bounds_ranges_are_errors()`
 
 ---
 
