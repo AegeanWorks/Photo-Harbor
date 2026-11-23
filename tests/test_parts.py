@@ -457,6 +457,66 @@ class BackupTempTest(unittest.TestCase):
         self.assertEqual(list(target.glob(".tmp_*")), [])
 
 
+class ConfigRecoveryTest(unittest.TestCase):
+    def setUp(self):
+        import shutil
+        import tempfile
+        from pathlib import Path
+
+        self.root = Path(tempfile.mkdtemp(prefix="harbor_cfg_"))
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.state = self.root / ".harbor"
+        self.state.mkdir()
+        self.path = self.state / "config.json"
+        import json
+        self.key = "test-key-0000000000000000"
+        self.backup_bytes = json.dumps({"version": 1, "key": self.key}).encode()
+
+    def test_damaged_config_restores_the_backup_key(self):
+        from photo_harbor.config import load_or_create
+        self.path.write_bytes(b"{damaged")
+        self.path.with_name("config.json.bak").write_bytes(self.backup_bytes)
+        settings = load_or_create(self.root)
+        self.assertEqual(settings.key, self.key)
+        self.assertEqual(self.path.read_bytes(), self.backup_bytes)
+        self.assertEqual(self.path.with_name("config.json.corrupt").read_bytes(), b"{damaged")
+
+    def test_failed_restore_keeps_the_damaged_file_for_a_retry(self):
+        import photo_harbor.config as config_module
+        from photo_harbor.config import load_or_create
+
+        self.path.write_bytes(b"{damaged")
+        self.path.with_name("config.json.bak").write_bytes(self.backup_bytes)
+        real = config_module.write_atomic
+        calls = []
+
+        def failing_once(path, data, **kwargs):
+            calls.append(path)
+            if path == self.path and len(calls) == 1:
+                raise OSError("disk full")
+            return real(path, data, **kwargs)
+
+        try:
+            config_module.write_atomic = failing_once
+            with self.assertRaises(OSError):
+                load_or_create(self.root)
+        finally:
+            config_module.write_atomic = real
+        # The damaged file is still in place; no key rotation happened.
+        self.assertEqual(self.path.read_bytes(), b"{damaged")
+        self.assertFalse(self.path.with_name("config.json.corrupt").exists())
+        self.assertEqual(load_or_create(self.root).key, self.key)
+
+    def test_no_backup_raises_and_leaves_the_damaged_file(self):
+        from photo_harbor.config import load_or_create
+        from photo_harbor.errors import HarborError
+
+        self.path.write_bytes(b"{damaged")
+        with self.assertRaises(HarborError):
+            load_or_create(self.root)
+        self.assertEqual(self.path.read_bytes(), b"{damaged")
+
+
 class MapUiTest(unittest.TestCase):
     def test_offline_map_is_embedded_and_wired(self):
         root = Path(__file__).resolve().parents[1]

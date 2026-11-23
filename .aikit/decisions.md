@@ -1291,3 +1291,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: mirror() used a fixed .tmp_<name> path; the server's daily mirror and a CLI backup can run at once and would truncate the same temp, aborting a copy or promoting a half-written file while status still read success
 - **Decision**: Build the temp name with the process id and a random token, and unlink it in a finally so a failed copy leaves no stale temp
 - **Consequences**: Concurrent mirrors cannot corrupt each other; a two-thread regression test fails when the shared name is restored; 427 tests pass
+
+### ADR-085: Damaged config recovery is crash-safe and cannot rotate the key
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: load_or_create moved config.json to .corrupt before restoring from .bak; a failed restore or a crash between the two steps left no config, so the next start generated a fresh key and orphaned every phone and session
+- **Decision**: Read the damaged bytes into memory, parse the backup, write the recovered config atomically first, then preserve the damaged bytes in .corrupt on a best-effort basis; raise without touching either file when no valid backup exists
+- **Consequences**: a transient write error leaves the damaged file in place for a retry, with no key change; three tests cover restore, failed-restore retry and no-backup cases

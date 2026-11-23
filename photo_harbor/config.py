@@ -47,18 +47,26 @@ def load_or_create(library: Path) -> Settings:
         return Settings(library, _parse(path))
     except (ValueError, json.JSONDecodeError):
         backup = path.with_name(path.name + ".bak")
-        path.replace(path.with_name(path.name + ".corrupt"))
+        damaged = path.read_bytes()
         try:
             key = _parse(backup)
         except (OSError, ValueError, json.JSONDecodeError):
             key = None
-        if key is not None:
-            write_atomic(path, backup.read_bytes())
-            return Settings(library, key)
-        raise HarborError(f"{path} is damaged and has no backup",
-                          "the upload key cannot be read, so the phone could not be recognised",
-                          "run `python -m photo_harbor key --new` and update the Shortcut",
-                          status=500)
+        if key is None:
+            raise HarborError(f"{path} is damaged and has no backup",
+                              "the upload key cannot be read, so the phone could not be recognised",
+                              "run `python -m photo_harbor key --new` and update the Shortcut",
+                              status=500)
+        # Restore the good config first. If this write fails the damaged file is still
+        # at `path`, so the next start retries recovery instead of rotating the key
+        # and orphaning every phone and signed-in browser.
+        write_atomic(path, backup.read_bytes())
+        # Keep the damaged bytes for diagnosis, but never fail startup over it.
+        try:
+            write_atomic(path.with_name(path.name + ".corrupt"), damaged)
+        except OSError:  # hygiene: allow best-effort diagnosis after a successful restore
+            pass
+        return Settings(library, key)
 
 
 def rotate_key(library: Path) -> Settings:

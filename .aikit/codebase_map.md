@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `86`
-- **Total Classes**: `189`
+- **Total Python Modules**: `87`
+- **Total Classes**: `190`
 - **Total Top-Level Functions**: `129`
-- **Total Class Methods**: `817`
-- **Total Source Lines**: `12732`
+- **Total Class Methods**: `821`
+- **Total Source Lines**: `12809`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`86` module(s))
+- **Indexed**: python (`87` module(s))
 - **Not indexed by this map**: java (`4` file(s)), javascript (`3` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -32,6 +32,11 @@
 - `def find_java()`
 - `def run(command, env, cwd)`
 - `def main()`
+
+---
+
+### [`fix_test_key.py`](fix_test_key.py)
+**Size**: `9` lines
 
 ---
 
@@ -347,7 +352,7 @@
 ### [`photo_harbor/config.py`](photo_harbor/config.py)
 > *The library's settings file: format version and the upload key the phone presents.*
 
-**Size**: `69` lines
+**Size**: `77` lines
 
 **Classes:**
 - `class Settings`
@@ -1487,7 +1492,7 @@
 ---
 
 ### [`tests/test_parts.py`](tests/test_parts.py)
-**Size**: `1100` lines
+**Size**: `1160` lines
 
 **Classes:**
 - `class RangeTest`
@@ -1542,6 +1547,11 @@
   - Method `.test_similar_scan_has_an_abort_flag_checked_between_batches()`
 - `class BackupTempTest`
   - Method `.test_two_mirrors_use_distinct_temporary_files()`
+- `class ConfigRecoveryTest`
+  - Method `.setUp()`
+  - Method `.test_damaged_config_restores_the_backup_key()`
+  - Method `.test_failed_restore_keeps_the_damaged_file_for_a_retry()`
+  - Method `.test_no_backup_raises_and_leaves_the_damaged_file()`
 - `class MapUiTest`
   - Method `.test_offline_map_is_embedded_and_wired()`
 - `class SidecarUiTest`
