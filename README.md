@@ -143,6 +143,7 @@ photo-harbor/
     ├── test_tags.py         <- personal tags and migration
     └── test_trash.py        <- move, restore, delete and migration
     └── test_ui_contract.py  <- static API-to-UI wiring contract (stdlib only)
+    ├── test_auth.py         <- identity: key header, session and key cookie
 ```
 
 Library layout: `<Person>\<YYYY>\<YYYY-MM>\<original name>` holds the originals untouched, next to `READ ME - Harbor.txt`. Libraries from earlier versions (`photos\...`) are moved into this layout file by file the first time the server starts. The hidden `.harbor\` holds `config.json`, `catalog.sqlite3` (format 13; an older catalog is upgraded in place after a copy to `catalog.sqlite3.v<N>.bak`), `incoming\`, `thumbs\` and `trash\`.

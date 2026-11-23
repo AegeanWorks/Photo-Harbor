@@ -1298,3 +1298,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: load_or_create moved config.json to .corrupt before restoring from .bak; a failed restore or a crash between the two steps left no config, so the next start generated a fresh key and orphaned every phone and session
 - **Decision**: Read the damaged bytes into memory, parse the backup, write the recovered config atomically first, then preserve the damaged bytes in .corrupt on a best-effort basis; raise without touching either file when no valid backup exists
 - **Consequences**: a transient write error leaves the damaged file in place for a retry, with no key change; three tests cover restore, failed-restore retry and no-backup cases
+
+### ADR-086: A stale key header no longer rejects a signed-in browser
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: identify() returned None as soon as a present x-harbor-key missed, so a browser carrying an old key after rotation but holding a valid session cookie got 401, contradicting the documented key->session->cookie order
+- **Decision**: On a key-header miss, continue to the session cookie and then the legacy key cookie; only an identity that resolves from all three failing checks is anonymous
+- **Consequences**: mixed clients survive a key rotation; the documented precedence is now the implemented one; five auth tests cover valid key, stale header with session, stale header with key cookie, and two anonymous cases

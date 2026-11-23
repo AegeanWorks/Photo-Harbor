@@ -7,10 +7,10 @@
 
 ## 📊 Codebase Metrics
 - **Total Python Modules**: `87`
-- **Total Classes**: `190`
+- **Total Classes**: `191`
 - **Total Top-Level Functions**: `129`
-- **Total Class Methods**: `821`
-- **Total Source Lines**: `12809`
+- **Total Class Methods**: `828`
+- **Total Source Lines**: `12865`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`87` module(s))
@@ -32,11 +32,6 @@
 - `def find_java()`
 - `def run(command, env, cwd)`
 - `def main()`
-
----
-
-### [`fix_test_key.py`](fix_test_key.py)
-**Size**: `9` lines
 
 ---
 
@@ -217,7 +212,7 @@
 ### [`photo_harbor/auth.py`](photo_harbor/auth.py)
 > *Who is asking: a phone's Shortcut presents its key; a browser signs in with a name and password.*
 
-**Size**: `105` lines
+**Size**: `108` lines
 
 **Classes:**
 - `class KeyGuard`
@@ -1144,6 +1139,23 @@
   - Method `.test_forgetting_a_copy_drops_its_archive_mark()`
 - `class ArchiveMigrationTest`
   - Method `.test_a_format_7_catalog_gains_the_archive_table()`
+
+---
+
+### [`tests/test_auth.py`](tests/test_auth.py)
+> *Identity resolution: key header, session cookie and legacy key cookie.*
+
+**Size**: `62` lines
+
+**Classes:**
+- `class KeyGuardTest`
+  - Method `.setUp()`
+  - Method `._request(headers, cookies)`
+  - Method `.test_valid_key_header_wins()`
+  - Method `.test_stale_key_header_falls_through_to_a_valid_session()`
+  - Method `.test_stale_key_header_falls_through_to_a_valid_key_cookie()`
+  - Method `.test_bad_key_header_without_credentials_is_anonymous()`
+  - Method `.test_bad_key_header_does_not_mask_a_bad_session()`
 
 ---
 

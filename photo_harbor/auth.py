@@ -48,7 +48,10 @@ class KeyGuard:
         key = request.header(KEY_HEADER).strip()  # aikit:allow-secret read from the request
         if key:
             profile = self._profiles.by_key(key)
-            return _identity(profile.id) if profile else None
+            if profile:
+                return _identity(profile.id)
+            # A client may still carry an old key after a rotation while holding a
+            # valid browser session. Fall through instead of rejecting it outright.
         session = self._sessions.find(request.cookies.get(SESSION_COOKIE, ""))
         if session is not None:
             return _identity(session)
