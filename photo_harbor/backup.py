@@ -190,5 +190,12 @@ class DailyBackup:
 
     def _run(self) -> None:
         while not self._stop.is_set():
-            self.run_once()
+            try:
+                self.run_once()
+            except Exception as error:  # hygiene: allow one bad tick must not kill the daemon
+                now = datetime.now().isoformat(timespec="seconds")
+                with self._status_lock:
+                    self._status = BackupStatus(self._target, now,
+                                                error=f"unexpected: {error}")
+                self._log(f"Backup daemon recovered from {error}. It retries in 24 hours.")
             self._stop.wait(DAY_SECONDS)

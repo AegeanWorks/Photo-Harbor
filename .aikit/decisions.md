@@ -1326,3 +1326,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: int('-1', 16) is a valid Python parse of a chunk header, leaving _left=-1 so read() reached raw.read(-1) and blocked until the socket timeout; a negative Content-Length had the same effect
 - **Decision**: Reject negative Content-Length and negative chunk sizes with a HarborError at parse time, and cap every computed read size at zero as a defensive invariant
 - **Consequences**: malformed framing fails immediately with a clear Why/Fix; six reader tests cover negative, zero-terminating, positive and malformed cases
+
+### ADR-090: The daily backup daemon survives an unexpected error
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: DailyBackup._run called run_once() with no catch-all; only OSError and HarborError were handled inside, so any other exception killed the daemon permanently while /api/backup kept showing the last successful status
+- **Decision**: Wrap each run_once() call in a broad except that records an error status with the fault text and logs that a retry happens in 24 hours, then continue the loop
+- **Consequences**: a transient unexpected fault no longer silently stops future backups; the status exposes the error; a regression test fails when the guard is removed

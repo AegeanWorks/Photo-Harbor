@@ -517,6 +517,43 @@ class ConfigRecoveryTest(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), b"{damaged")
 
 
+class BackupDaemonTest(unittest.TestCase):
+    def test_an_unexpected_error_is_recorded_without_killing_the_daemon(self):
+        import shutil
+        import tempfile
+        import time
+        from pathlib import Path
+        from photo_harbor.backup import DailyBackup
+
+        root = Path(tempfile.mkdtemp(prefix="harbor_daemon_"))
+        self.addCleanup(shutil.rmtree, root, True)
+        source, target = root / "library", root / "backup"
+        source.mkdir()
+        target.mkdir()
+
+        daemon = DailyBackup(source, target, log=lambda *_: None)
+        calls = []
+
+        def failing_once():
+            calls.append(1)
+            if len(calls) == 1:
+                raise RuntimeError("unexpected fault")
+            daemon.stop()
+
+        daemon.run_once = failing_once
+        self.addCleanup(daemon.stop)
+        daemon.start()
+        deadline = time.time() + 3
+        while time.time() < deadline and not calls:
+            time.sleep(0.01)
+        # The thread is still alive after the exception; status carries the error.
+        deadline = time.time() + 3
+        while time.time() < deadline and "unexpected" not in (daemon.status().error or ""):
+            time.sleep(0.01)
+        self.assertIn("unexpected fault", daemon.status().error or "")
+        self.assertTrue(daemon._thread.is_alive() or daemon._stop.is_set())
+
+
 class MapUiTest(unittest.TestCase):
     def test_offline_map_is_embedded_and_wired(self):
         root = Path(__file__).resolve().parents[1]
