@@ -58,5 +58,23 @@ class KeyGuardTest(unittest.TestCase):
             cookies={SESSION_COOKIE: "not-a-session"})))
 
 
+    def test_owner_key_rotation_revokes_owner_sessions_on_restart(self):
+        token = self.sessions.start(OWNER_PROFILE)
+        self.assertEqual(self.sessions.find(token), OWNER_PROFILE)
+        # A new ProfileBook is what startup does after `key --new` rewrites config.json.
+        ProfileBook(self.db, "test-key-owner-rotated-0000")
+        self.assertIsNone(self.sessions.find(token))
+
+    def test_unchanged_owner_key_keeps_sessions(self):
+        token = self.sessions.start(OWNER_PROFILE)
+        ProfileBook(self.db, self.owner_key)
+        self.assertEqual(self.sessions.find(token), OWNER_PROFILE)
+
+    def test_person_key_change_does_not_revoke_owner_sessions(self):
+        token = self.sessions.start(OWNER_PROFILE)
+        self.profiles.update(self.person.id, new_key="test-key-person-rotated")
+        self.assertEqual(self.sessions.find(token), OWNER_PROFILE)
+
+
 if __name__ == "__main__":
     unittest.main()

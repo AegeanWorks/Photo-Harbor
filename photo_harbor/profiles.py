@@ -43,6 +43,15 @@ class ProfileBook:
         (including those from older libraries) has a folder."""
         self._db = db
         with self._db.lock:
+            previous = self._db.conn.execute(
+                "SELECT key FROM profiles WHERE id = ?", (OWNER_PROFILE,)).fetchone()
+            if previous is not None and previous[0] != owner_key:
+                # key --new rewrites config.json only; the next start is where the
+                # database learns the new key. A leaked-key rotation must also end
+                # browsers signed in with the old key (person rotations do this in
+                # ProfilesApi.update), so close owner sessions before storing it.
+                self._db.conn.execute("DELETE FROM sessions WHERE profile = ?",
+                                      (OWNER_PROFILE,))
             self._db.conn.execute(
                 "INSERT INTO profiles (id, name, key, created_at) VALUES (?, ?, ?, ?)"
                 " ON CONFLICT(id) DO UPDATE SET key = excluded.key",

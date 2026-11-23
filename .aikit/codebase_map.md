@@ -9,8 +9,8 @@
 - **Total Python Modules**: `87`
 - **Total Classes**: `191`
 - **Total Top-Level Functions**: `129`
-- **Total Class Methods**: `828`
-- **Total Source Lines**: `12865`
+- **Total Class Methods**: `831`
+- **Total Source Lines**: `12892`
 
 ## 🧭 Map Coverage
 - **Indexed**: python (`87` module(s))
@@ -715,7 +715,7 @@
 ### [`photo_harbor/profiles.py`](photo_harbor/profiles.py)
 > *The people a library belongs to: a name, an id, a folder in the library and a Shortcut key.*
 
-**Size**: `136` lines
+**Size**: `145` lines
 
 **Classes:**
 - `class ProfileBook`
@@ -1145,7 +1145,7 @@
 ### [`tests/test_auth.py`](tests/test_auth.py)
 > *Identity resolution: key header, session cookie and legacy key cookie.*
 
-**Size**: `62` lines
+**Size**: `80` lines
 
 **Classes:**
 - `class KeyGuardTest`
@@ -1156,6 +1156,9 @@
   - Method `.test_stale_key_header_falls_through_to_a_valid_key_cookie()`
   - Method `.test_bad_key_header_without_credentials_is_anonymous()`
   - Method `.test_bad_key_header_does_not_mask_a_bad_session()`
+  - Method `.test_owner_key_rotation_revokes_owner_sessions_on_restart()`
+  - Method `.test_unchanged_owner_key_keeps_sessions()`
+  - Method `.test_person_key_change_does_not_revoke_owner_sessions()`
 
 ---
 

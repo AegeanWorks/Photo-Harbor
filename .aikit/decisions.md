@@ -1305,3 +1305,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: identify() returned None as soon as a present x-harbor-key missed, so a browser carrying an old key after rotation but holding a valid session cookie got 401, contradicting the documented key->session->cookie order
 - **Decision**: On a key-header miss, continue to the session cookie and then the legacy key cookie; only an identity that resolves from all three failing checks is anonymous
 - **Consequences**: mixed clients survive a key rotation; the documented precedence is now the implemented one; five auth tests cover valid key, stale header with session, stale header with key cookie, and two anonymous cases
+
+### ADR-087: Changing the library key revokes owner browser sessions
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: key --new rewrote config.json only; on the next start ProfileBook updated the DB key but left browsers signed in for up to a year, unlike a person's key change which closes that person's sessions
+- **Decision**: On startup, if the stored owner key differs from the configured one, delete all owner sessions before storing the new key; unchanged keys keep sessions and person key changes do not affect owner sessions
+- **Consequences**: a leaked-key rotation actually signs out existing owner browsers; three new tests cover rotation, unchanged key and person-key isolation
