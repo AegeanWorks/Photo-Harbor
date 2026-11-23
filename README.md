@@ -142,6 +142,7 @@ photo-harbor/
     ├── test_store.py
     ├── test_tags.py         <- personal tags and migration
     └── test_trash.py        <- move, restore, delete and migration
+    ├── test_body_readers.py <- chunked and length framing guards
     └── test_ui_contract.py  <- static API-to-UI wiring contract (stdlib only)
     ├── test_auth.py         <- identity: key header, session and key cookie
 ```

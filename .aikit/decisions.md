@@ -1319,3 +1319,10 @@ contract, a dependency, a data format or the architecture; IDs are consecutive a
 - **Context**: parse_range returned None for both ignored/malformed and out-of-range headers, so _send_file answered 200 with the entire file for bytes=99999- and bytes=5-3
 - **Decision**: Add a separate range_unsatisfiable classifier for syntactically valid single ranges whose start is past the end or beyond the requested end; _send_file answers 416 with Content-Range: bytes */size and no body, leaving malformed and multi-range headers ignored as HTTP requires
 - **Consequences**: media clients get a correct seek error; parse_range's existing contract and tests stay unchanged; unit and live HTTP regression tests fail when the 416 branch is removed
+
+### ADR-089: Negative body and chunk sizes fail fast instead of blocking a worker
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: int('-1', 16) is a valid Python parse of a chunk header, leaving _left=-1 so read() reached raw.read(-1) and blocked until the socket timeout; a negative Content-Length had the same effect
+- **Decision**: Reject negative Content-Length and negative chunk sizes with a HarborError at parse time, and cap every computed read size at zero as a defensive invariant
+- **Consequences**: malformed framing fails immediately with a clear Why/Fix; six reader tests cover negative, zero-terminating, positive and malformed cases

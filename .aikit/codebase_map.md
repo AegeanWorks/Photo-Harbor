@@ -6,14 +6,14 @@
 ---
 
 ## 📊 Codebase Metrics
-- **Total Python Modules**: `87`
-- **Total Classes**: `192`
+- **Total Python Modules**: `88`
+- **Total Classes**: `194`
 - **Total Top-Level Functions**: `130`
-- **Total Class Methods**: `833`
-- **Total Source Lines**: `12948`
+- **Total Class Methods**: `839`
+- **Total Source Lines**: `13004`
 
 ## 🧭 Map Coverage
-- **Indexed**: python (`87` module(s))
+- **Indexed**: python (`88` module(s))
 - **Not indexed by this map**: java (`4` file(s)), javascript (`3` file(s))
 
 > Only Python symbols are catalogued. A language above is reported as not indexed, never as verified by this map.
@@ -293,7 +293,7 @@
 ### [`photo_harbor/body_readers.py`](photo_harbor/body_readers.py)
 > *Request-body readers that know when the body is used up, so a keep-alive connection is only*
 
-**Size**: `78` lines
+**Size**: `89` lines
 
 **Classes:**
 - `class LengthReader` - *At most ``length`` bytes of a ``Content-Length`` body.*
@@ -1160,6 +1160,23 @@
   - Method `.test_owner_key_rotation_revokes_owner_sessions_on_restart()`
   - Method `.test_unchanged_owner_key_keeps_sessions()`
   - Method `.test_person_key_change_does_not_revoke_owner_sessions()`
+
+---
+
+### [`tests/test_body_readers.py`](tests/test_body_readers.py)
+> *Body readers must reject framing that could block on read(-1).*
+
+**Size**: `45` lines
+
+**Classes:**
+- `class LengthReaderTest`
+  - Method `.test_negative_length_is_rejected()`
+  - Method `.test_positive_length_still_works()`
+- `class ChunkedReaderTest`
+  - Method `.test_negative_chunk_size_is_rejected_before_reading()`
+  - Method `.test_zero_terminates_the_body()`
+  - Method `.test_positive_chunk_still_works()`
+  - Method `.test_malformed_chunk_size_is_still_rejected()`
 
 ---
 

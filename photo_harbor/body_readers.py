@@ -12,6 +12,10 @@ class LengthReader:
     """At most ``length`` bytes of a ``Content-Length`` body."""
 
     def __init__(self, raw: BinaryIO, length: int) -> None:
+        if length < 0:
+            raise HarborError("the body length is negative",
+                              f"Content-Length of {length} cannot be read",
+                              "send a normal positive Content-Length", status=400)
         self._raw = raw
         self._left = length
 
@@ -25,7 +29,7 @@ class LengthReader:
         return self._left if self._left >= 0 else None
 
     def read(self, size: int = -1) -> bytes:
-        want = self._left if size < 0 else min(size, self._left)
+        want = max(0, self._left if size < 0 else min(size, self._left))
         data = self._raw.read(want) if want else b""
         self._left -= len(data)
         if want and not data:
@@ -54,7 +58,7 @@ class ChunkedReader:
             if self._left == 0:
                 self._finish()
                 return b""
-        want = self._left if size < 0 else min(size, self._left)
+        want = max(0, self._left if size < 0 else min(size, self._left))
         data = self._raw.read(want)
         if not data:
             raise HarborError("the upload stopped mid-chunk", "the connection closed early",
@@ -67,10 +71,17 @@ class ChunkedReader:
     def _next_size(self) -> int:
         line = self._raw.readline(MAX_CHUNK_LINE).split(b";", 1)[0].strip()
         try:
-            return int(line, 16)
+            value = int(line, 16)
         except ValueError as exc:
             raise HarborError("the upload's chunk framing is broken", f"bad chunk size {line!r}",
                               "send the file with a Content-Length instead") from exc
+        if value < 0:
+            # int("-1", 16) is -1; leaving it in _left would make read() call
+            # raw.read(-1) and block until the socket times out.
+            raise HarborError("the upload's chunk framing is broken",
+                              f"negative chunk size {line!r}",
+                              "send the file with a Content-Length instead")
+        return value
 
     def _finish(self) -> None:
         self._done = True
