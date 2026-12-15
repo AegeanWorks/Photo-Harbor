@@ -28,10 +28,10 @@ For detailed usage, see [How It Works](docs/HOW_IT_WORKS.md), [Performance](docs
 ### 🛠️ AIKit Commands (run from the AIKit folder)
 | Role | Command |
 |---|---|
-| Status, task and gates | `python aikit.py status photo-harbor` |
-| Phase 4: every gate | `python aikit.py check photo-harbor` |
-| Repair memory and map, then check | `python aikit.py fix photo-harbor` |
-| Resume an interrupted task | `python aikit.py resume photo-harbor` |
+| Status, task and gates | `aikit status photo-harbor` |
+| Phase 4: every gate | `aikit check photo-harbor` |
+| Repair memory and map, then check | `aikit fix photo-harbor` |
+| Resume an interrupted task | `aikit resume photo-harbor` |
 
 ## 📦 What's Inside
 
@@ -39,6 +39,7 @@ For detailed usage, see [How It Works](docs/HOW_IT_WORKS.md), [Performance](docs
 photo-harbor/
 ├── .aikit/                   <- project memory: record, ledger, decisions, state machines
 ├── .gitattributes            <- LF line endings and ledger merge rules
+├── .github/                  <- Dependabot configuration
 ├── .gitignore
 ├── Harbor.pyw                <- double-click: the Harbor window (Start/Stop server)
 ├── LICENSE                   <- Aegean License 1.1 (AL-1.1): free personal use
