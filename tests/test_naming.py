@@ -2,6 +2,7 @@
 
 import unittest
 from datetime import datetime
+from unittest.mock import patch
 
 from photo_harbor.naming import (
     MAX_STEM,
@@ -154,5 +155,6 @@ class MediaTypeTest(unittest.TestCase):
         self.assertEqual(media_type("video.mp4"), "video/mp4")
 
     def test_unknown_fallback(self):
-        self.assertEqual(media_type("file.xyz"), "application/octet-stream")
+        with patch("mimetypes.guess_type", return_value=(None, None)):
+            self.assertEqual(media_type("file.xyz"), "application/octet-stream")
         self.assertEqual(media_type("file"), "application/octet-stream")

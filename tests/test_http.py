@@ -106,19 +106,18 @@ class ServerTest(unittest.TestCase):
         self.upload(data, name="big.jpg")
         digest = sha(data)
         path = self.app.store.locate(digest, None)[0]
-        real_stat = Path.stat
+        real_open = open
 
-        def shrink_after_stat(self_path, *args, **kwargs):
-            info = real_stat(self_path, *args, **kwargs)
-            if self_path == path and getattr(info, "st_size", 0) == len(data):
-                with open(path, "r+b") as handle:
+        def shrink_before_read(file, mode="r", *args, **kwargs):
+            if "r" in mode and "b" in mode and isinstance(file, (str, os.PathLike)) and Path(file) == path:
+                with real_open(path, "r+b") as handle:
                     handle.truncate(1024)
-            return info
+            return real_open(file, mode, *args, **kwargs)
 
         connection = http.client.HTTPConnection(
             "127.0.0.1", self.server.server_address[1], timeout=5)
         self.addCleanup(connection.close)
-        with patch.object(Path, "stat", shrink_after_stat):
+        with patch("builtins.open", side_effect=shrink_before_read):
             connection.request("GET", f"/media/{digest}",
                                headers={"X-Harbor-Key": self.settings.key,
                                         "Connection": "keep-alive"})
